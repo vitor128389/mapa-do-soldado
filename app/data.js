@@ -195,13 +195,14 @@ var BONUS=[
 <p><b>Erros que mais tiram pontos:</b> fugir do tema · escrever em primeira pessoa ("eu acho") · gírias e abreviações · parágrafos de uma linha só · letra ilegível · não respeitar o número de linhas pedido.</p>
 <p><b>Antes de passar a limpo:</b> confira crase, concordância e vírgula (veja os mapas de Português) e leia o texto em voz baixa.</p>
 <p style="font-size:13px;color:var(--mut)">Confira no edital o gênero, o número de linhas e os critérios de correção da redação.</p>`},
-{t:'Cronograma de 21 dias',i:'🗓️',h:`<p>Um ciclo de 3 semanas. Terminou? Repita até a prova, priorizando as matérias com menos acerto no seu painel.</p>
-<p><b>Semana 1 · Estudar</b> (2 mapas + 10 questões por dia)</p>
-<ul><li>Dias 1 a 3: Português (crase, concordância, pontuação, acentuação, colocação, regência)</li><li>Dias 4 e 5: Matemática (porcentagem, regra de três, frações, equações)</li><li>Dia 6: Conhecimentos Gerais (Era Vargas, Independência, ditadura)</li><li>Dia 7: Informática e Administração Pública (atalhos, internet, LIMPE)</li></ul>
-<p><b>Semana 2 · Revisar</b> (2 mapas novos + refazer erros)</p>
-<ul><li>Dias 8 a 10: os mapas restantes de Português e Matemática</li><li>Dias 11 e 12: os mapas restantes de Gerais</li><li>Dia 13: os mapas restantes de Informática e Adm. Pública</li><li>Dia 14: "Refazer meus erros" de todas as matérias</li></ul>
-<p><b>Semana 3 · Praticar</b></p>
-<ul><li>Dias 15 e 18: simulado completo de 60 questões, cronometrado</li><li>Dias 16, 17, 19 e 20: refazer os erros dos simulados e reler os mapas ligados a eles</li><li>Dia 21: escrever uma redação completa e revisar os mapas favoritos</li></ul>`},
+{t:'Cronograma de 21 dias',i:'🗓️',h:`<p>Um plano dia a dia em 3 etapas, com cerca de 1h a 1h30 por dia. No PDF você tem a lista exata de mapas de cada dia e uma tabela para marcar o que já fez.</p>
+<p><b>Dias 1 a 12 · Estudar</b></p>
+<ul><li>4 ou 5 mapas por dia, misturando matérias (o dia 1 começa por Crase, Porcentagem, Era Vargas, Atalhos do Windows e Princípios do art. 37).</li><li>Depois de ler cada mapa, faça as questões dele no app e leia os comentários.</li><li>No fim do dia 12 você terá passado pelos 50 mapas.</li></ul>
+<p><b>Dias 13 a 16 · Revisar</b></p>
+<ul><li>Dia 13: Português (mapas 01 a 13) e "Refazer meus erros".</li><li>Dia 14: Matemática (mapas 14 a 26).</li><li>Dia 15: Conhecimentos Gerais (mapas 27 a 37).</li><li>Dia 16: Informática e Adm. Pública (mapas 38 a 50).</li></ul>
+<p><b>Dias 17 a 21 · Praticar</b></p>
+<ul><li>Dias 17 e 20: simulado completo de 60 questões, com cronômetro.</li><li>Dia 18: corrigir o simulado e reler os mapas ligados aos erros.</li><li>Dia 19: escrever uma redação completa (use o Guia de Redação).</li><li>Dia 21: refazer os erros e ler o "Lembre rápido" de todos os mapas.</li></ul>
+<p>Terminou? Repita o ciclo até a prova, começando pelas matérias com menor acerto no seu painel.</p>`},
 {t:'Guia da Banca + Checklist do Dia da Prova',i:'✅',h:`<p><b>Como a Vunesp costuma cobrar</b></p>
 <ul><li><b>Português:</b> muitas questões a partir de um texto: interpretação, sentido de palavras, crase, concordância e pontuação.</li><li><b>Matemática:</b> problemas do dia a dia: porcentagem, regra de três, frações e geometria básica.</li><li><b>Gerais:</b> História do Brasil, Geografia e temas atuais.</li><li><b>Pegadinhas comuns:</b> alternativas com "sempre", "nunca", "todos"; pedir a INCORRETA; trocar um detalhe de data ou nome.</li></ul>
 <p><b>Como dividir as 5 horas</b></p>
@@ -213,3 +214,6 @@ var BONUS=[
 
 // número da imagem de cada mapa (app/mapas/mapa-XX.webp)
 const MAPA_IMG={"p1":1,"p2":2,"p3":3,"p4":4,"p5":5,"p6":6,"p7":7,"m1":14,"m2":15,"m3":16,"m4":17,"m5":18,"m6":19,"m7":20,"m8":21,"g1":27,"g2":28,"g3":29,"g4":30,"g5":31,"i1":38,"i2":39,"i3":40,"a1":45,"a2":46,"a3":47,"p8":8,"p9":9,"p10":10,"p11":11,"p12":12,"p13":13,"m9":22,"m10":23,"m11":24,"m12":25,"m13":26,"g6":32,"g7":33,"g8":34,"g9":35,"g10":36,"g11":37,"i4":41,"i5":42,"i6":43,"i7":44,"a4":48,"a5":49,"a6":50};
+
+// PDFs e capas dos bônus
+const BONUS_PDF=[{pdf:'/app/bonus/guia-de-redacao-pm-sp.pdf',capa:'/img/bonus/b1.webp',pg:8},{pdf:'/app/bonus/cronograma-21-dias.pdf',capa:'/img/bonus/b2.webp',pg:6},{pdf:'/app/bonus/guia-da-banca-checklist.pdf',capa:'/img/bonus/b3.webp',pg:6}];
