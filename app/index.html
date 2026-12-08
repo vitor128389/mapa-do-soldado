@@ -91,6 +91,12 @@ main{padding:16px}
 .up{background:#fff6d6;border:2px solid var(--y);border-radius:16px;padding:14px;margin-bottom:12px}
 .up b{display:block}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.mimg{display:block;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.15);margin-bottom:10px;background:#f4efe3}
+.mimg img{display:block;width:100%;height:auto}
+.mbts{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.mbts .lk{flex:1;text-align:center}
+.mtx{margin:4px 0 14px}.mtx summary{cursor:pointer;font-weight:700;padding:10px 4px;color:#555}
+.mth{width:40px;height:57px;object-fit:cover;border-radius:6px;border:2px solid;flex:none}
 </style>
 </head>
 <body>
@@ -154,12 +160,14 @@ return topo('A prancheta de hoje','Faltam '+diasProva()+' dias para a prova')+'<
 (completo()?'<p class="sec-t">Seus 3 bônus</p><div class="lista">'+BONUS.map((b,i)=>'<button data-a="bonus" data-i="'+i+'"><span style="font-size:22px">'+b.i+'</span><span><b>'+esc(b.t)+'</b><small>Bônus '+(i+1)+'</small></span></button>').join('')+'</div>':'')+'<p class="sec-t">Um mapa e 10 questões por dia</p><p class="mut">É o suficiente para passar por todo o conteúdo antes de 28/02 e ainda sobrar tempo para os simulados.</p>'+
 '</main>'};
 
-V.mapas=()=>topo('Mapas mentais','Um assunto por página')+'<main>'+Object.keys(MATERIAS).map(m=>{const ms=MAPAS.filter(x=>x[1]===m);return '<p class="sec-t" style="color:'+cor(m)+'">'+esc(MATERIAS[m].n)+' · '+MATERIAS[m].prova+' questões na prova</p><div class="lista">'+ms.map(x=>'<button data-a="mapa" data-id="'+x[0]+'"><span class="dot" style="background:'+cor(m)+'"></span><span><b>'+esc(x[2])+'</b><small>'+QUESTOES.filter(q=>q[2]===x[0]).length+' questões</small></span><span class="end">'+(S.vistos.includes(x[0])?'✓ lido':'')+'</span></button>').join('')+'</div>'}).join('')+'</main>';
+V.mapas=()=>topo('Mapas mentais','Um assunto por página')+'<main>'+Object.keys(MATERIAS).map(m=>{const ms=MAPAS.filter(x=>x[1]===m);return '<p class="sec-t" style="color:'+cor(m)+'">'+esc(MATERIAS[m].n)+' · '+MATERIAS[m].prova+' questões na prova</p><div class="lista">'+ms.map(x=>'<button data-a="mapa" data-id="'+x[0]+'">'+(typeof MAPA_IMG!=='undefined'&&MAPA_IMG[x[0]]?'<img class="mth" loading="lazy" src="/app/mapas/mini/mapa-'+String(MAPA_IMG[x[0]]).padStart(2,'0')+'.webp" alt="" width="40" height="57" style="border-color:'+cor(m)+'">':'<span class="dot" style="background:'+cor(m)+'"></span>')+'<span><b>'+esc(x[2])+'</b><small>'+QUESTOES.filter(q=>q[2]===x[0]).length+' questões</small></span><span class="end">'+(S.vistos.includes(x[0])?'✓ lido':'')+'</span></button>').join('')+'</div>'}).join('')+'</main>';
 
 V.mapa=()=>{const x=MB[ctx.id];if(!S.vistos.includes(x[0])){S.vistos.push(x[0]);marcaDia();save()}const m=x[1],t=tint(m),c=cor(m);
 const bl=(n,txt,pg)=>'<div class="bl'+(pg?' pg':'')+'" style="background:'+t+'"><i style="color:'+c+'">'+n+'</i>'+esc(txt)+'</div>';
 const nq=QUESTOES.filter(q=>q[2]===x[0]).length;
-return topo(x[2],MATERIAS[m].n,true)+'<main><div class="mapa"><div class="mh" style="background:'+c+'"><small>'+esc(MATERIAS[m].n.toUpperCase())+'</small><b>'+esc(x[2])+'</b></div>'+bl('Conceito',x[3])+bl('Exemplo',x[4])+bl('Pegadinha da banca',x[5],1)+bl('Resumo para fixar',x[6])+'</div><button class="btn" data-a="treino" data-mapa="'+x[0]+'">'+(completo()?'Treinar '+nq+' questões deste assunto':'🔒 Treinar '+nq+' questões deste assunto')+'</button></main>'};
+const ni=(typeof MAPA_IMG!=='undefined')&&MAPA_IMG[x[0]],src=ni?'/app/mapas/mapa-'+String(ni).padStart(2,'0')+'.webp':'';
+const txt='<div class="mapa"><div class="mh" style="background:'+c+'"><small>'+esc(MATERIAS[m].n.toUpperCase())+'</small><b>'+esc(x[2])+'</b></div>'+bl('Conceito',x[3])+bl('Exemplo',x[4])+bl('Pegadinha da banca',x[5],1)+bl('Resumo para fixar',x[6])+'</div>';
+return topo(x[2],MATERIAS[m].n,true)+'<main>'+(ni?'<a class="mimg" href="'+src+'" target="_blank" rel="noopener"><img src="'+src+'" alt="Mapa mental: '+esc(x[2])+'" width="1100" height="1556"></a><div class="mbts"><a class="lk" href="'+src+'" target="_blank" rel="noopener">🔍 Abrir em tela cheia</a><a class="lk" href="'+src+'" download="mapa-'+String(ni).padStart(2,'0')+'-'+esc(x[0])+'.webp">⬇️ Baixar</a></div><details class="mtx"><summary>Ver resumo em texto</summary>'+txt+'</details>':txt)+(nq?'<button class="btn" data-a="treino" data-mapa="'+x[0]+'">'+(completo()?'':'🔒 ')+'Treinar '+nq+(nq>1?' questões':' questão')+' deste assunto</button>':'')+'</main>'};
 
 V.questoes=()=>!completo()?paywall('Questões'):topo('Questões','Por matéria e assunto')+'<main>'+
 '<div class="lista">'+Object.keys(MATERIAS).map(m=>{const s=stats(m);return '<button data-a="treino" data-mat="'+m+'"><span class="dot" style="background:'+cor(m)+'"></span><span><b>'+esc(MATERIAS[m].n)+'</b><small>'+s.tot+' questões · '+s.f+' feitas</small></span><span class="end">'+(s.f?s.p+'%':'')+'</span></button>'}).join('')+'</div>'+
