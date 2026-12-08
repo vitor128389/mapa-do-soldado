@@ -215,7 +215,8 @@ function render(){clearInterval(tick);
 }
 function fimSim(){const X=ctx.X;X.feito=true;let ac=0;X.lista.forEach(it=>{const q=QB[it.id];const mk=X.marc[it.id];if(mk!==undefined){S.resp[q[0]]={ok:mk===q[5]}}if(mk===q[5])ac++});S.sims.push({d:new Date().toLocaleDateString('pt-BR'),n:ac,t:X.lista.length});marcaDia();save();render();scrollTo(0,0)}
 
-if(location.hash.slice(1)===HASH_LIBERAR){S.plano='completo';save();try{history.replaceState(null,'',location.pathname)}catch(e){location.hash=''}}
+const HASH_BASICO='acesso-mapas-3HF9';
+{const h=location.hash.slice(1);if(h===HASH_LIBERAR||h===HASH_BASICO){if(h===HASH_LIBERAR)S.plano='completo';else if(S.plano!=='completo')S.plano='basico';save();try{history.replaceState(null,'',location.pathname)}catch(e){location.hash=''}}}
 document.addEventListener('submit',e=>{e.preventDefault();
  if(e.target.id==='fu'){const v=($('#codu').value||'').trim().toUpperCase().replace(/\s+/g,'');if(v===CODIGOS.completo){S.plano='completo';save();tab('inicio')}else $('#erru').textContent='Código não encontrado.';return}
  const v=($('#cod').value||'').trim().toUpperCase().replace(/\s+/g,'');
