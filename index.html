@@ -7,9 +7,10 @@
 <meta name="claude:search" content="Página de vendas de um material de estudo com mapas mentais e questões comentadas para a prova de Soldado PM SP 2027. Tem teste grátis de 5 questões, exemplos de mapas, dados da prova, planos e perguntas frequentes. Visual azul-marinho e amarelo, estilo landing page de concurso.">
 <meta name="description" content="Aplicativo de estudos com 50 mapas mentais ilustrados, questões comentadas no estilo Vunesp e simulados para a prova de Soldado PM SP de 28/02/2027. Teste grátis de 5 questões.">
 <meta name="theme-color" content="#14245a">
+<link rel="preload" as="image" href="/img/mockup-760.webp" imagesrcset="/img/mockup-760.webp 760w, /img/mockup-1200.webp 1200w" imagesizes="(max-width:800px) 100vw, 760px" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--navy:#14245a;--navy-2:#0e1a44;--navy-3:#1d3172;--yellow:#ffcf2e;--gold:#f2a900;--paper:#f4f6fb;--ink:#14245a;--muted:#56627f;--line:#e2e6f0;
 --pt:#2f6fdb;--pt-t:#e4edfc;--mt:#ef7a1f;--mt-t:#fff0de;--cg:#2f9e5b;--cg-t:#e3f5ea;--in:#7b5cd6;--in-t:#efe9fc;--ap:#d64545;--ap-t:#fde8e8;--ok:#2f9e5b;--bad:#d64545;--r:22px}
@@ -40,26 +41,12 @@ section{padding:54px 0}
 .hero h1 mark{background:var(--yellow);color:var(--navy);padding:0 8px;border-radius:8px}
 .hero h1 b{color:var(--cg)}
 .hero .sub{display:inline-block;background:var(--cg);color:#fff;font-weight:800;font-size:14.5px;padding:6px 14px;border-radius:10px;margin-bottom:12px}
-.hero p.t{color:var(--muted);font-size:16px;max-width:440px;margin:0 auto 22px}
+.hero p.t{color:var(--muted);font-size:16px;max-width:440px;margin:0 auto 8px}
+.hero .mockup{display:block;width:min(760px,calc(100vw - 16px));max-width:none;height:auto;margin:6px 0 18px;position:relative;left:50%;transform:translateX(-50%);mix-blend-mode:multiply}
 .hero .mini{font-size:13px;color:var(--muted);margin-top:12px}
 .hero .mini b{color:var(--cg)}
 .hero a.lk{display:block;margin-top:10px;color:var(--navy);font-weight:800;text-decoration:underline}
 /* mockup */
-.mock{position:relative;height:330px;margin:30px auto 0;max-width:420px}
-.mock .bk{position:absolute;left:50%;top:10px;width:210px;height:290px;transform:translateX(-50%);background:var(--navy);border-radius:14px;box-shadow:0 18px 40px #14245a55;padding:18px 16px;color:#fff;text-align:left;border:4px solid var(--yellow)}
-.mock .bk .lbl{font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--yellow)}
-.mock .bk h3{font-size:25px;margin:6px 0 4px}
-.mock .bk h3 i{font-style:normal;color:var(--yellow)}
-.mock .bk .badge{position:absolute;right:-20px;bottom:24px;width:92px;height:92px;border-radius:50%;background:var(--yellow);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:11px;line-height:1.05;border:4px solid #fff;box-shadow:0 6px 16px #0003}
-.mock .bk .badge b{font-size:28px;font-family:'Fredoka'}
-.mock .bk ul{list-style:none;margin-top:12px;font-size:12.5px;font-weight:700}
-.mock .bk li{padding:3px 0}
-.mock .bk li:before{content:"✔ ";color:var(--yellow)}
-.mock .pg{position:absolute;top:40px;width:150px;height:210px;background:#fff;border-radius:10px;box-shadow:0 10px 24px #14245a33;padding:10px;font-size:9px;text-align:left;overflow:hidden}
-.mock .pg.l{left:0;transform:rotate(-9deg)}.mock .pg.r{right:0;transform:rotate(9deg)}
-.mock .pg .h{font-family:'Fredoka';font-weight:700;font-size:12px;border-radius:6px;padding:4px 6px;color:#fff;margin-bottom:6px}
-.mock .pg .ln{height:7px;background:#e7ebf5;border-radius:4px;margin:5px 0}
-.mock .pg .bx{border:2px dashed #cfd6ea;border-radius:8px;height:46px;margin-top:8px}
 /* sticky */
 .sticky{position:fixed;left:0;right:0;top:0;background:var(--navy);color:#fff;z-index:40;transform:translateY(-110%);transition:transform .25s;box-shadow:0 4px 14px #0004}
 .sticky.on{transform:none}
@@ -136,11 +123,6 @@ section{padding:54px 0}
 .fonte{font-size:11.5px;color:var(--muted);margin-top:10px}
 /* CONVERSA */
 .conversa{background:var(--paper)}
-.chat{background:#e7ddd3;border-radius:var(--r);padding:16px 12px}
-.msg{max-width:84%;padding:10px 13px;border-radius:14px;margin-bottom:9px;font-size:14.5px;box-shadow:0 1px 1px #0001}
-.msg.e{background:#fff;border-top-left-radius:4px}
-.msg.d{background:#d9fdd3;margin-left:auto;border-top-right-radius:4px}
-.msg b{color:var(--navy)}
 /* RECEBE */
 .item{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
 .item .tp{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
@@ -233,6 +215,31 @@ details .in p{margin-bottom:8px}
 .zoom img{max-width:100%;max-height:100%;border-radius:10px}
 .zoom button{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:20px;cursor:pointer}
 .bbi{display:flex;gap:8px;justify-content:center;margin:10px 0 8px}.bbi img{width:30%;max-width:96px;height:auto;border-radius:5px;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.conversa{background:#fff;position:relative}
+.conversa .wrap.grade{max-width:1040px}
+.cv .palco{padding-top:56px}
+.conversa .grade{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center}
+.conversa h2{font-size:clamp(28px,4.6vw,42px);max-width:14ch;text-align:left}
+.conversa h2 em{font-style:normal;color:var(--cg)}
+.conversa .intro-c p{color:var(--muted);font-size:17px;margin-top:14px;max-width:40ch}
+.conversa .intro-c .btn{margin-top:24px}
+.zap{display:flex;flex-direction:column;gap:8px;max-width:520px;width:100%;justify-self:center}
+.zap .m{max-width:86%;margin:0;padding:9px 13px;border-radius:16px;font-size:15.5px;line-height:1.4;box-shadow:0 2px 6px rgba(20,36,90,.08);align-self:flex-start;transition:filter .45s,opacity .45s;flex:none}
+.zap .m.ele{background:#eef1f7;border-bottom-left-radius:4px}
+.zap .m.nos{background:#d9fdd3;align-self:flex-end;border-bottom-right-radius:4px;margin-bottom:6px}
+.zap .m.nos::after{content:" ✓✓";color:#4fb6ec;font-weight:900;font-size:12px}
+.zap .m b{color:var(--navy)}
+.cv .palco{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
+.cv .palco>.wrap{width:100%}
+.cv .zap{height:min(560px,72vh);justify-content:flex-start;overflow:hidden}
+.cv .zap.rolou{-webkit-mask-image:linear-gradient(transparent,#000 18%);mask-image:linear-gradient(transparent,#000 18%)}
+.cv .zap .m:not(.vis){display:none}
+.cv .zap .m.vis{animation:entraE .45s cubic-bezier(.2,.8,.2,1) both}
+.cv .zap .m.nos.vis{animation-name:entraD}
+.cv .zap .m.old{filter:blur(1.8px);opacity:.42}
+@keyframes entraE{from{opacity:0;transform:translate(-18px,14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes entraD{from{opacity:0;transform:translate(18px,14px) scale(.96)}to{opacity:1;transform:none}}
+@media(max-width:900px){.conversa .grade{grid-template-columns:1fr;gap:18px}.conversa h2{font-size:27px;max-width:none}.conversa .intro-c p{font-size:15px;margin-top:8px}.conversa .intro-c .btn{display:none}.cv .zap{height:min(470px,58vh);height:min(470px,58svh)}.zap .m{font-size:14.5px}}
 </style>
 </head>
 <body>
@@ -250,14 +257,10 @@ details .in p{margin-bottom:8px}
     <h1><mark>50 Mapas Mentais</mark><br><b>+ Aplicativo de Estudos</b><br>para a Prova de Soldado PM SP 2027</h1>
     <div class="sub">Estude, pratique e acompanhe sua evolução</div>
     <p class="t">Aprenda Português, Matemática, Conhecimentos Gerais, Informática e Administração Pública de forma visual, prática e descomplicada. Tudo num aplicativo no seu celular.</p>
+    <img class="mockup" src="/img/mockup-1200.webp" srcset="/img/mockup-760.webp 760w, /img/mockup-1200.webp 1200w" sizes="(max-width:800px) 100vw, 760px" width="1200" height="800" alt="Mapa do Soldado PM SP 2027: material com 50 mapas mentais ilustrados e aplicativo no computador, tablet e celular" fetchpriority="high" decoding="async">
     <a class="btn" href="#planos">Quero acessar o app agora →</a>
     <div class="mini">✔ Acesso na hora: <b>WhatsApp</b> e <b>e-mail</b></div>
     <a class="lk" href="#teste">Ou faça antes o teste grátis de 5 questões</a>
-    <div class="mock" aria-hidden="true">
-      <div class="pg l"><div class="h" style="background:var(--pt)">Crase</div><div class="ln"></div><div class="ln" style="width:70%"></div><div class="bx"></div><div class="ln"></div><div class="ln" style="width:60%"></div><div class="bx"></div></div>
-      <div class="pg r"><div class="h" style="background:var(--mt)">Porcentagem</div><div class="ln"></div><div class="ln" style="width:80%"></div><div class="bx"></div><div class="ln" style="width:55%"></div><div class="ln"></div><div class="bx"></div></div>
-      <div class="bk"><div class="lbl">MAPA DO SOLDADO</div><h3>PM SP<br><i>2027</i></h3><ul><li>Mapas mentais</li><li>Questões estilo Vunesp</li><li>Simulados</li><li>Painel de progresso</li></ul><div class="badge"><b>50</b>mapas<br>mentais</div></div>
-    </div>
   </div>
 </header>
 
@@ -293,11 +296,11 @@ details .in p{margin-bottom:8px}
         <li>Refaça as questões que errou e salve as favoritas</li>
       </ul>
       <div class="telas">
-        <div class="tela"><img src="img/tela-inicio.webp" alt="Tela inicial do aplicativo com o mapa do dia" loading="lazy"><span>A prancheta de hoje</span></div>
-        <div class="tela"><img src="img/tela-mapa.webp" alt="Mapa mental ilustrado no aplicativo" loading="lazy"><span>Mapas por matéria</span></div>
-        <div class="tela"><img src="img/tela-questao.webp" alt="Questão comentada no aplicativo" loading="lazy"><span>Questão com comentário</span></div>
-        <div class="tela"><img src="img/tela-simulado.webp" alt="Simulado com cronômetro" loading="lazy"><span>Simulado com cronômetro</span></div>
-        <div class="tela"><img src="img/tela-progresso.webp" alt="Painel de progresso por matéria" loading="lazy"><span>Seu progresso</span></div>
+        <div class="tela"><img src="img/tela-inicio.webp" alt="Tela inicial do aplicativo com o mapa do dia" loading="lazy" decoding="async" width="585" height="1140"><span>A prancheta de hoje</span></div>
+        <div class="tela"><img src="img/tela-mapa.webp" alt="Mapa mental ilustrado no aplicativo" loading="lazy" decoding="async" width="585" height="1140"><span>Mapas por matéria</span></div>
+        <div class="tela"><img src="img/tela-questao.webp" alt="Questão comentada no aplicativo" loading="lazy" decoding="async" width="585" height="1140"><span>Questão com comentário</span></div>
+        <div class="tela"><img src="img/tela-simulado.webp" alt="Simulado com cronômetro" loading="lazy" decoding="async" width="585" height="1140"><span>Simulado com cronômetro</span></div>
+        <div class="tela"><img src="img/tela-progresso.webp" alt="Painel de progresso por matéria" loading="lazy" decoding="async" width="585" height="1140"><span>Seu progresso</span></div>
       </div>
       <p class="cap">Telas reais do aplicativo ↔ arraste para o lado</p>
     </div>
@@ -311,8 +314,8 @@ details .in p{margin-bottom:8px}
     <h2 id="t-dentro">Veja como são os <em>mapas por dentro</em></h2>
     <p class="lead">São 50 mapas mentais ilustrados, um assunto por página: conceito, exemplo, pegadinha da banca, como cai na prova e um resumo para fixar. Toque em um mapa para ver de perto.</p>
   </div>
-  <div class="mq "><div class="mqt"><img src="/img/mapas/m01.webp" alt="Mapa 01" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m14.webp" alt="Mapa 14" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m27.webp" alt="Mapa 27" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m38.webp" alt="Mapa 38" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m45.webp" alt="Mapa 45" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m04.webp" alt="Mapa 04" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m17.webp" alt="Mapa 17" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m30.webp" alt="Mapa 30" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m40.webp" alt="Mapa 40" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m47.webp" alt="Mapa 47" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m09.webp" alt="Mapa 09" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m19.webp" alt="Mapa 19" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m01.webp" aria-hidden="true" alt="Mapa 01" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m14.webp" aria-hidden="true" alt="Mapa 14" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m27.webp" aria-hidden="true" alt="Mapa 27" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m38.webp" aria-hidden="true" alt="Mapa 38" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m45.webp" aria-hidden="true" alt="Mapa 45" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m04.webp" aria-hidden="true" alt="Mapa 04" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m17.webp" aria-hidden="true" alt="Mapa 17" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m30.webp" aria-hidden="true" alt="Mapa 30" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m40.webp" aria-hidden="true" alt="Mapa 40" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m47.webp" aria-hidden="true" alt="Mapa 47" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m09.webp" aria-hidden="true" alt="Mapa 09" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m19.webp" aria-hidden="true" alt="Mapa 19" width="210" height="297" loading="lazy" decoding="async"></div></div>
-  <div class="mq rev"><div class="mqt"><img src="/img/mapas/m02.webp" alt="Mapa 02" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m15.webp" alt="Mapa 15" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m28.webp" alt="Mapa 28" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m39.webp" alt="Mapa 39" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m46.webp" alt="Mapa 46" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m13.webp" alt="Mapa 13" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m20.webp" alt="Mapa 20" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m34.webp" alt="Mapa 34" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m42.webp" alt="Mapa 42" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m49.webp" alt="Mapa 49" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m06.webp" alt="Mapa 06" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m23.webp" alt="Mapa 23" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m02.webp" aria-hidden="true" alt="Mapa 02" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m15.webp" aria-hidden="true" alt="Mapa 15" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m28.webp" aria-hidden="true" alt="Mapa 28" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m39.webp" aria-hidden="true" alt="Mapa 39" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m46.webp" aria-hidden="true" alt="Mapa 46" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m13.webp" aria-hidden="true" alt="Mapa 13" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m20.webp" aria-hidden="true" alt="Mapa 20" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m34.webp" aria-hidden="true" alt="Mapa 34" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m42.webp" aria-hidden="true" alt="Mapa 42" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m49.webp" aria-hidden="true" alt="Mapa 49" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m06.webp" aria-hidden="true" alt="Mapa 06" width="210" height="297" loading="lazy" decoding="async"><img src="/img/mapas/m23.webp" aria-hidden="true" alt="Mapa 23" width="210" height="297" loading="lazy" decoding="async"></div></div>
+  <div class="mq "><div class="mqt"><img src="/img/mapas/m01.webp" alt="Mapa 01" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m14.webp" alt="Mapa 14" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m27.webp" alt="Mapa 27" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m38.webp" alt="Mapa 38" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m45.webp" alt="Mapa 45" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m04.webp" alt="Mapa 04" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m17.webp" alt="Mapa 17" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m30.webp" alt="Mapa 30" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m40.webp" alt="Mapa 40" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m47.webp" alt="Mapa 47" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m09.webp" alt="Mapa 09" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m19.webp" alt="Mapa 19" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m01.webp" aria-hidden="true" alt="Mapa 01" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m14.webp" aria-hidden="true" alt="Mapa 14" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m27.webp" aria-hidden="true" alt="Mapa 27" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m38.webp" aria-hidden="true" alt="Mapa 38" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m45.webp" aria-hidden="true" alt="Mapa 45" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m04.webp" aria-hidden="true" alt="Mapa 04" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m17.webp" aria-hidden="true" alt="Mapa 17" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m30.webp" aria-hidden="true" alt="Mapa 30" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m40.webp" aria-hidden="true" alt="Mapa 40" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m47.webp" aria-hidden="true" alt="Mapa 47" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m09.webp" aria-hidden="true" alt="Mapa 09" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m19.webp" aria-hidden="true" alt="Mapa 19" width="320" height="453" loading="lazy" decoding="async"></div></div>
+  <div class="mq rev"><div class="mqt"><img src="/img/mapas/m02.webp" alt="Mapa 02" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m15.webp" alt="Mapa 15" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m28.webp" alt="Mapa 28" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m39.webp" alt="Mapa 39" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m46.webp" alt="Mapa 46" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m13.webp" alt="Mapa 13" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m20.webp" alt="Mapa 20" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m34.webp" alt="Mapa 34" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m42.webp" alt="Mapa 42" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m49.webp" alt="Mapa 49" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m06.webp" alt="Mapa 06" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m23.webp" alt="Mapa 23" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m02.webp" aria-hidden="true" alt="Mapa 02" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m15.webp" aria-hidden="true" alt="Mapa 15" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m28.webp" aria-hidden="true" alt="Mapa 28" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m39.webp" aria-hidden="true" alt="Mapa 39" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m46.webp" aria-hidden="true" alt="Mapa 46" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m13.webp" aria-hidden="true" alt="Mapa 13" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m20.webp" aria-hidden="true" alt="Mapa 20" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m34.webp" aria-hidden="true" alt="Mapa 34" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m42.webp" aria-hidden="true" alt="Mapa 42" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m49.webp" aria-hidden="true" alt="Mapa 49" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m06.webp" aria-hidden="true" alt="Mapa 06" width="320" height="453" loading="lazy" decoding="async"><img src="/img/mapas/m23.webp" aria-hidden="true" alt="Mapa 23" width="320" height="453" loading="lazy" decoding="async"></div></div>
   <div class="wrap center"><a class="btn" href="#planos">Quero os 50 mapas →</a></div>
 </section>
 <div class="zoom" id="zoom" hidden><img alt=""><button type="button" aria-label="Fechar">✕</button></div>
@@ -345,21 +348,25 @@ details .in p{margin-bottom:8px}
 </section>
 
 <!-- ======= CONVERSA ======= -->
-<section class="conversa" aria-labelledby="t-conversa" style="background:#fff">
-  <div class="wrap">
-    <h2 id="t-conversa">Já mandou alguma dessas mensagens? <em>Então os mapas são pra você</em></h2>
-    <p class="lead">É o que trava quase todo mundo que volta a estudar depois de adulto. E foi pensando nisso que o material foi feito.</p>
-    <div class="chat">
-      <div class="msg e">Terminei o ensino médio faz tempo, tô enferrujado demais 😩</div>
-      <div class="msg d">Os mapas foram feitos pra quem está voltando agora: <b>um assunto por página</b>, sem textão, com exemplo do dia a dia.</div>
-      <div class="msg e">Trabalho o dia todo e ainda treino pro TAF, não sobra tempo pra apostila gigante</div>
-      <div class="msg d">Nem precisa. Abre um mapa no ônibus e faz 10 questões no almoço. <b>Pronto, estudou hoje.</b></div>
-      <div class="msg e">Português da Vunesp é muito difícil, sempre erro crase e vírgula 😳</div>
-      <div class="msg d">É a matéria que mais vale na prova: <b>20 questões</b>. Por isso cada mapa mostra a regra, o exemplo e a pegadinha que a banca usa.</div>
-      <div class="msg e">E se eu comprar e não gostar?</div>
-      <div class="msg d">Você tem <b>7 dias de garantia</b>. Não gostou, pede o reembolso e recebe tudo de volta.</div>
+<section class="conversa" id="conversa" aria-labelledby="t-conversa">
+  <div class="palco">
+  <div class="wrap grade">
+    <div class="intro-c">
+      <h2 id="t-conversa">Já mandou alguma dessas mensagens? <em>Então os mapas são pra você</em></h2>
+      <p>É o que trava quase todo mundo que volta a estudar depois de adulto. E foi pensando nisso que o material foi feito.</p>
+      <a class="btn" href="#planos">Quero começar hoje →</a>
     </div>
-    <div class="center mt"><a class="btn" href="#planos">Quero começar hoje →</a></div>
+    <div class="zap" id="zap" role="log" aria-label="Conversa de exemplo com as dúvidas mais comuns">
+      <p class="m ele">Terminei o ensino médio faz tempo, tô enferrujado demais 😩</p>
+      <p class="m nos">Os mapas foram feitos pra quem está voltando agora: <b>um assunto por página</b>, sem textão, com exemplo do dia a dia.</p>
+      <p class="m ele">Trabalho o dia todo e ainda treino pro TAF, não sobra tempo pra apostila gigante</p>
+      <p class="m nos">Nem precisa. <b>Abre um mapa no ônibus e faz 10 questões no almoço.</b> Pronto, estudou hoje.</p>
+      <p class="m ele">Português da Vunesp é muito difícil, sempre erro crase e vírgula 😳</p>
+      <p class="m nos">É a matéria que mais vale na prova: <b>20 questões</b>. Por isso cada mapa mostra a regra, o exemplo e a pegadinha que a banca usa.</p>
+      <p class="m ele">E se eu comprar e não gostar?</p>
+      <p class="m nos">Você tem <b>7 dias de garantia</b>. Não gostou, pede o reembolso e recebe tudo de volta 👍</p>
+    </div>
+  </div>
   </div>
 </section>
 
@@ -397,9 +404,9 @@ details .in p{margin-bottom:8px}
   <div class="wrap">
     <h2 id="t-bonus">3 bônus pra quem leva o <em>Completo</em></h2>
     <p class="lead">Para organizar o estudo até 28/02 e chegar tranquilo no dia da prova.</p>
-    <div class="bcard"><div class="art"><img src="/img/bonus/b1.webp" alt="Capa do bônus 1" width="560" height="792" loading="lazy"><em>PDF</em></div><div class="bd"><span class="bt">Bônus 1</span><h3>Guia de Redação PM SP</h3><p>PDF de 8 páginas: estrutura pronta em 4 parágrafos, modelos de introdução e conclusão, conectivos, uma redação-modelo comentada, os 10 erros que mais tiram pontos e folha de treino.</p><div class="gr">🎁 Grátis no plano Completo</div></div></div>
-    <div class="bcard"><div class="art"><img src="/img/bonus/b2.webp" alt="Capa do bônus 2" width="560" height="792" loading="lazy"><em>PDF</em></div><div class="bd"><span class="bt">Bônus 2</span><h3>Cronograma de Estudo e Revisão</h3><p>PDF com o plano dia a dia em 3 etapas: 12 dias para estudar os 50 mapas, 4 para revisar e 5 para praticar com simulados. Tem tabela para marcar o que fez e anotar a nota de cada simulado.</p><div class="gr">🎁 Grátis no plano Completo</div></div></div>
-    <div class="bcard"><div class="art"><img src="/img/bonus/b3.webp" alt="Capa do bônus 3" width="560" height="792" loading="lazy"><em>PDF</em></div><div class="bd"><span class="bt">Bônus 3</span><h3>Guia da Banca + Checklist do Dia da Prova</h3><p>PDF com o que a Vunesp mais cobra em cada matéria, as 8 pegadinhas mais comuns, como dividir as 5 horas entre as 60 questões e a redação e o checklist da véspera e do dia da prova.</p><div class="gr">🎁 Grátis no plano Completo</div></div></div>
+    <div class="bcard"><div class="art"><img src="/img/bonus/b1.webp" alt="Capa do bônus 1" width="360" height="509" loading="lazy"><em>PDF</em></div><div class="bd"><span class="bt">Bônus 1</span><h3>Guia de Redação PM SP</h3><p>PDF de 8 páginas: estrutura pronta em 4 parágrafos, modelos de introdução e conclusão, conectivos, uma redação-modelo comentada, os 10 erros que mais tiram pontos e folha de treino.</p><div class="gr">🎁 Grátis no plano Completo</div></div></div>
+    <div class="bcard"><div class="art"><img src="/img/bonus/b2.webp" alt="Capa do bônus 2" width="360" height="509" loading="lazy"><em>PDF</em></div><div class="bd"><span class="bt">Bônus 2</span><h3>Cronograma de Estudo e Revisão</h3><p>PDF com o plano dia a dia em 3 etapas: 12 dias para estudar os 50 mapas, 4 para revisar e 5 para praticar com simulados. Tem tabela para marcar o que fez e anotar a nota de cada simulado.</p><div class="gr">🎁 Grátis no plano Completo</div></div></div>
+    <div class="bcard"><div class="art"><img src="/img/bonus/b3.webp" alt="Capa do bônus 3" width="360" height="509" loading="lazy"><em>PDF</em></div><div class="bd"><span class="bt">Bônus 3</span><h3>Guia da Banca + Checklist do Dia da Prova</h3><p>PDF com o que a Vunesp mais cobra em cada matéria, as 8 pegadinhas mais comuns, como dividir as 5 horas entre as 60 questões e a redação e o checklist da véspera e do dia da prova.</p><div class="gr">🎁 Grátis no plano Completo</div></div></div>
     <div class="center"><a class="btn" href="#planos">Quero meus bônus →</a></div>
   </div>
 </section>
@@ -436,7 +443,7 @@ details .in p{margin-bottom:8px}
       <div class="de">De <s>R$ 49,90</s> por apenas</div>
       <div class="big"><sup>R$</sup><b>20</b><sup>,00</sup><span>pagamento único<br>sem mensalidade</span></div>
       <ul><li>50 mapas mentais ilustrados</li><li>+100 questões comentadas, por assunto</li><li>Simulados de 60 questões com cronômetro</li><li>Painel de acerto por matéria, erros e favoritas</li></ul>
-      <div class="bb">🎁 <b>+ 3 BÔNUS INCLUSOS</b><div class="bbi"><img src="/img/bonus/b1.webp" alt="Guia de Redação PM SP" loading="lazy" width="560" height="792"><img src="/img/bonus/b2.webp" alt="Cronograma de 21 dias" loading="lazy" width="560" height="792"><img src="/img/bonus/b3.webp" alt="Guia da Banca + Checklist" loading="lazy" width="560" height="792"></div>Guia de Redação PM SP, Cronograma de 21 dias e Guia da Banca + Checklist do Dia da Prova</div>
+      <div class="bb">🎁 <b>+ 3 BÔNUS INCLUSOS</b><div class="bbi"><img src="/img/bonus/b1.webp" alt="Guia de Redação PM SP" loading="lazy" width="360" height="509"><img src="/img/bonus/b2.webp" alt="Cronograma de 21 dias" loading="lazy" width="360" height="509"><img src="/img/bonus/b3.webp" alt="Guia da Banca + Checklist" loading="lazy" width="360" height="509"></div>Guia de Redação PM SP, Cronograma de 21 dias e Guia da Banca + Checklist do Dia da Prova</div>
       <a class="btn full" href="#" data-checkout="completo">Quero o Completo →</a>
       <div class="seg"><span>🔒<br>Compra segura</span><span>⚡<br>Acesso imediato</span><span>🛡️<br>Garantia de 7 dias</span></div>
     </div>
@@ -560,6 +567,17 @@ m.onclick=function(e){if(e.target===m)m.classList.remove('on');};})();
 document.querySelectorAll('.mqt img').forEach(function(im){im.addEventListener('click',function(){zi.src=im.src.replace('/img/mapas/m','/app/mapas/mapa-');zi.alt=im.alt;z.hidden=false;});});
 z.addEventListener('click',function(e){if(e.target!==zi){z.hidden=true;zi.src='';}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')z.hidden=true;});})();
+</script>
+<script>
+(function(){var sec=document.getElementById('conversa'),zap=document.getElementById('zap');if(!sec||!zap)return;
+var ms=[].slice.call(zap.querySelectorAll('.m')),n=ms.length;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+sec.classList.add('cv');sec.style.height='calc(100vh + '+(n*26)+'vh)';
+var last=-1;function up(){var r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight,p=tot>0?Math.min(1,Math.max(0,-r.top/tot)):1;
+var k=Math.max(1,Math.min(n,Math.floor(p*(n-1)+1.0001)));if(p>=.98)k=n;if(k===last)return;last=k;
+ms.forEach(function(m,i){m.classList.toggle('vis',i<k);m.classList.toggle('old',i<k-2)});
+zap.classList.toggle('rolou',zap.scrollHeight>zap.clientHeight+2);zap.scrollTop=zap.scrollHeight;}
+addEventListener('scroll',up,{passive:true});addEventListener('resize',function(){last=-1;up()});up();})();
 </script>
 </body>
 </html>
