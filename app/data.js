@@ -216,4 +216,4 @@ var BONUS=[
 const MAPA_IMG={"p1":1,"p2":2,"p3":3,"p4":4,"p5":5,"p6":6,"p7":7,"m1":14,"m2":15,"m3":16,"m4":17,"m5":18,"m6":19,"m7":20,"m8":21,"g1":27,"g2":28,"g3":29,"g4":30,"g5":31,"i1":38,"i2":39,"i3":40,"a1":45,"a2":46,"a3":47,"p8":8,"p9":9,"p10":10,"p11":11,"p12":12,"p13":13,"m9":22,"m10":23,"m11":24,"m12":25,"m13":26,"g6":32,"g7":33,"g8":34,"g9":35,"g10":36,"g11":37,"i4":41,"i5":42,"i6":43,"i7":44,"a4":48,"a5":49,"a6":50};
 
 // PDFs e capas dos bônus
-const BONUS_PDF=[{pdf:'/app/bonus/guia-de-redacao-pm-sp.pdf',capa:'/img/bonus/b1.webp',pg:8},{pdf:'/app/bonus/cronograma-21-dias.pdf',capa:'/img/bonus/b2.webp',pg:6},{pdf:'/app/bonus/guia-da-banca-checklist.pdf',capa:'/img/bonus/b3.webp',pg:6}];
+const BONUS_PDF=[{pdf:'/app/bonus/guia-de-redacao-pm-sp.pdf',capa:'/img/bonus/livro-b1-p.webp',pg:8},{pdf:'/app/bonus/cronograma-21-dias.pdf',capa:'/img/bonus/livro-b2-p.webp',pg:6},{pdf:'/app/bonus/guia-da-banca-checklist.pdf',capa:'/img/bonus/livro-b3-p.webp',pg:6}];
