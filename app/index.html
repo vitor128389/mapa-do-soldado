@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa do Soldado · App</title>
+<meta name="claude:search" content="Aplicativo de estudos para a prova de Soldado PM SP 2027: mapas mentais por matéria, questões comentadas no estilo Vunesp, simulado cronometrado de 60 questões e tela de progresso. Entra com código de acesso. Visual azul-marinho e amarelo, com barra de abas embaixo, como um app de celular.">
+<meta name="theme-color" content="#14245a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14245a;--navy2:#0e1a44;--navy3:#1d3172;--y:#ffcf2e;--gold:#f2a900;--paper:#f4f6fb;--ink:#14245a;--mut:#56627f;--line:#e2e6f0;--ok:#2f9e5b;--bad:#d64545}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+h1,h2,h3,.f{font-family:'Fredoka',system-ui,sans-serif;line-height:1.15}
+button{font:inherit;cursor:pointer}
+.app{max-width:560px;margin:0 auto}
+.top{background:var(--navy);color:#fff;padding:16px 18px 18px;position:sticky;top:0;z-index:20}
+.top small{display:block;font-size:11px;font-weight:900;letter-spacing:.1em;color:var(--y)}
+.top h1{font-size:22px}
+.top .back{background:none;border:0;color:#c9d2ee;font-weight:800;font-size:14px;margin-bottom:4px}
+main{padding:16px}
+.card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.card.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.card h3{font-size:18px;margin-bottom:4px}
+.mut{color:var(--mut);font-size:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--y);color:var(--navy);font-weight:900;font-size:15px;text-transform:uppercase;padding:15px 18px;border-radius:999px;border:0;box-shadow:0 4px 0 var(--gold);text-decoration:none;min-height:48px}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--gold)}
+.btn.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+.btn+.btn{margin-top:10px}
+.row{display:flex;gap:10px;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px}
+.stat b{display:block;font-family:'Fredoka';font-size:26px}
+.stat span{font-size:12.5px;color:var(--mut)}
+.chip{display:inline-block;font-size:11px;font-weight:900;padding:3px 10px;border-radius:999px;color:#fff}
+.lista button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;color:var(--ink);min-height:56px}
+.lista .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.lista b{display:block;font-size:15px}
+.lista small{color:var(--mut);font-size:12.5px}
+.lista .end{margin-left:auto;font-size:12px;font-weight:900;color:var(--mut);white-space:nowrap}
+.lock{opacity:.55}
+.sec-t{font-family:'Fredoka';font-size:17px;margin:18px 0 8px}
+/* mapa */
+.mapa .mh{border-radius:14px;padding:12px 14px;color:#fff;margin-bottom:12px}
+.mapa .mh small{display:block;font-size:11px;font-weight:900;letter-spacing:.1em;opacity:.9}
+.mapa .mh b{font-family:'Fredoka';font-size:24px}
+.mapa .bl{border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:15px}
+.mapa .bl i{display:block;font-style:normal;font-weight:900;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.mapa .bl.pg{background:#fff6d6!important}.mapa .bl.pg i{color:#b07d00!important}
+/* questão */
+.q .tp{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:900;margin-bottom:6px}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.q .en{font-weight:800;font-size:17px;margin-bottom:14px}
+.op{display:flex;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:9px;font-size:15px;color:var(--ink);min-height:48px}
+.op b{flex:none}
+.op.sel{border-color:var(--navy);background:#eef1fa}
+.op.ok{border-color:var(--ok);background:#e9f7ef}
+.op.no{border-color:var(--bad);background:#fdecec}
+.exp{background:#fff;border-left:5px solid var(--ok);border-radius:12px;padding:12px 14px;font-size:14.5px;margin:6px 0 12px}
+.exp.no{border-color:var(--bad)}
+.lk{background:none;border:0;color:var(--navy);font-weight:900;text-decoration:underline;font-size:14px;padding:6px 0;min-height:44px}
+.star{background:none;border:0;font-size:22px;min-width:44px;min-height:44px}
+.timer{font-family:'Fredoka';font-size:18px;color:var(--y)}
+/* barras de progresso */
+.pb{margin-bottom:12px}
+.pb div{display:flex;justify-content:space-between;font-weight:800;font-size:14px}
+.pb s{display:block;height:10px;background:var(--line);border-radius:8px;margin-top:4px;position:relative;overflow:hidden;text-decoration:none}
+.pb s i{position:absolute;left:0;top:0;bottom:0;border-radius:8px}
+/* abas */
+.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--line);display:flex;justify-content:center;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+.tabs .in{display:flex;max-width:560px;width:100%}
+.tabs button{flex:1;background:none;border:0;padding:8px 2px 10px;font-size:11px;font-weight:800;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:60px}
+.tabs button span{font-size:20px;line-height:1}
+.tabs button.on{color:var(--navy)}
+.tabs button.on span{transform:scale(1.15)}
+/* login */
+.login{min-height:100vh;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;margin-bottom:-84px}
+.login .bx{max-width:380px;width:100%;text-align:center}
+.login h1{font-size:30px;margin:10px 0 6px}
+.login h1 i{font-style:normal;color:var(--y)}
+.login p{color:#c9d2ee;margin-bottom:20px}
+.login input{width:100%;font:inherit;font-size:17px;padding:15px 16px;border-radius:14px;border:2px solid #ffffff33;background:#ffffff12;color:#fff;text-align:center;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.login input:focus{outline:3px solid var(--y);outline-offset:1px}
+.login .err{color:#ff9b9b;font-weight:800;min-height:24px;font-size:14px}
+.login .help{font-size:13px;color:#a8b3d6;margin-top:16px}
+
+.bonus-t p{margin-bottom:10px;font-size:15px}.bonus-t ul,.bonus-t ol{margin:0 0 12px 20px;font-size:15px}.bonus-t li{margin-bottom:5px}
+.up{background:#fff6d6;border:2px solid var(--y);border-radius:16px;padding:14px;margin-bottom:12px}
+.up b{display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="data.js"></script>
+<script>
+{
+// ====================== CONFIGURAÇÃO ======================
+// Códigos de acesso (entregues no WhatsApp/e-mail após a compra).
+// Troque aqui quando quiser; a pessoa digita sem diferença de maiúscula.
+const CODIGOS={basico:'MAPAS2027',completo:'SOLDADO2027'};
+// Link de pagamento do upgrade (+R$ 14,90) na Wiapy
+const LINK_UPGRADE='#';
+// Endereço de liberação automática: configure na Wiapy a página de obrigado/redirecionamento
+// do upgrade como  <endereço-do-app>/#liberar-completo-7KQ2  (troque o final se quiser)
+const HASH_LIBERAR='liberar-completo-7KQ2';
+const PRECO_UP='14,90';
+const DATA_PROVA=new Date(2027,1,28,13,0,0);
+const AMOSTRA=[]; // Básico: só mapas, nenhuma questão
+// ===========================================================
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='mapa-soldado-v1';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.resp=S.resp||{};S.fav=S.fav||[];S.dias=S.dias||[];S.vistos=S.vistos||[];S.sims=S.sims||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const marcaDia=()=>{const h=hoje();if(!S.dias.includes(h)){S.dias.push(h);save()}};
+const diasProva=()=>Math.max(0,Math.ceil((DATA_PROVA-new Date())/864e5));
+const completo=()=>S.plano==='completo';
+const QB=Object.fromEntries(QUESTOES.map(q=>[q[0],q]));
+const MB=Object.fromEntries(MAPAS.map(m=>[m[0],m]));
+const liberada=q=>completo()||AMOSTRA.includes(q[0]);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const L='ABCDE';
+const cor=m=>MATERIAS[m].cor;
+const tint=m=>cor(m)+'1f';
+
+let tela='inicio',pilha=[],ctx={};
+const go=(t,c)=>{pilha.push([tela,ctx]);tela=t;ctx=c||{};render();scrollTo(0,0)};
+const back=()=>{const p=pilha.pop();if(p){tela=p[0];ctx=p[1]}else tela='inicio';render();scrollTo(0,0)};
+const tab=t=>{pilha=[];tela=t;ctx={};render();scrollTo(0,0)};
+
+function topo(titulo,sub,comVoltar,extra){return '<div class="top">'+(comVoltar?'<button class="back" data-a="back">← Voltar</button>':'')+'<small>'+esc(sub)+'</small><div class="row" style="justify-content:space-between"><h1>'+esc(titulo)+'</h1>'+(extra||'')+'</div></div>'}
+function upsell(t){return completo()?'':'<div class="up"><b>🔒 '+esc(t)+'</b><span class="mut">Libere as '+QUESTOES.length+' questões comentadas, os simulados e o painel de progresso por só + R$ '+PRECO_UP+'.</span><a class="btn" style="margin-top:10px" href="'+LINK_UPGRADE+'" target="_blank" rel="noopener">Liberar por + R$ '+PRECO_UP+'</a></div>'}
+function paywall(t){return topo(t,'Exclusivo do plano Completo')+'<main><div class="card navy" style="text-align:center"><div style="font-size:40px">🔒</div><h3 style="font-size:24px;margin:6px 0">Libere as questões e os simulados</h3><p style="color:#c9d2ee;font-size:14.5px;margin-bottom:14px">Depois de cada mapa, treine as questões do mesmo assunto, faça simulados no formato da prova e acompanhe seu acerto por matéria.</p><div style="text-align:left;font-weight:700;font-size:14.5px;margin-bottom:16px;line-height:1.9">✅ '+QUESTOES.length+' questões comentadas no estilo Vunesp<br>✅ Simulados de 60 questões com cronômetro<br>✅ Painel de progresso, erros e favoritas<br>✅ Questão errada te leva direto ao mapa certo</div><div class="f" style="font-size:16px;color:#c9d2ee">por só</div><div class="f" style="font-size:52px;color:var(--y);line-height:1">+ R$ '+PRECO_UP+'</div><p style="color:#c9d2ee;font-size:13px;margin:4px 0 14px">pagamento único · libera na hora</p><a class="btn" href="'+LINK_UPGRADE+'" target="_blank" rel="noopener">Quero liberar agora</a></div><div class="card"><h3>Já pagou?</h3><p class="mut" style="margin-bottom:10px">Digite o código que chegou no seu WhatsApp ou e-mail.</p><form id="fu"><input id="codu" autocomplete="off" placeholder="CÓDIGO" aria-label="Código do Completo" style="width:100%;font:inherit;font-size:16px;padding:13px;border-radius:12px;border:2px solid var(--line);text-transform:uppercase;text-align:center;margin-bottom:10px"><div id="erru" style="color:var(--bad);font-weight:800;font-size:13.5px;min-height:20px"></div><button class="btn sec" type="submit">Liberar</button></form></div></main>'}
+
+// -------- estatísticas --------
+function stats(m){const qs=QUESTOES.filter(q=>!m||q[1]===m);let f=0,a=0;qs.forEach(q=>{const r=S.resp[q[0]];if(r){f++;if(r.ok)a++}});return{tot:qs.length,f,a,p:f?Math.round(a/f*100):0}}
+
+// ================= TELAS =================
+const V={};
+V.login=()=>'<div class="login"><div class="bx"><div style="font-size:44px">🪖</div><h1>Mapa do Soldado<br><i>PM SP 2027</i></h1><p>Digite o código de acesso que você recebeu no WhatsApp ou no e-mail depois da compra.</p><form id="f"><input id="cod" autocomplete="off" placeholder="SEU CÓDIGO" aria-label="Código de acesso"><div class="err" id="err"></div><button class="btn" type="submit">Entrar</button></form><p class="help">Não achou o código? Procure a mensagem de confirmação da compra no WhatsApp ou no e-mail.</p></div></div>';
+
+V.inicio=()=>{const st=stats(),md=MAPAS[(Math.floor(Date.now()/864e5))%MAPAS.length],faltam=QUESTOES.filter(q=>liberada(q)&&!S.resp[q[0]]).length;
+return topo('A prancheta de hoje','Faltam '+diasProva()+' dias para a prova')+'<main>'+
+'<div class="card navy"><small style="color:var(--y);font-weight:900;font-size:11px;letter-spacing:.1em">MAPA DO DIA</small><h3 style="font-size:22px;margin:4px 0">'+esc(md[2])+'</h3><p style="color:#c9d2ee;font-size:14px;margin-bottom:12px">'+esc(MATERIAS[md[1]].n)+' · leia em 3 minutos</p><button class="btn" data-a="mapa" data-id="'+md[0]+'">Abrir o mapa</button></div>'+
+(completo()?'':'')+'<div class="card"><h3>'+(completo()?'10 questões de hoje':'🔒 Questões e simulados')+'</h3><p class="mut" style="margin-bottom:12px">'+(!completo()?'Treine as questões de cada mapa e faça simulados no formato da prova. Libere por + R$ '+PRECO_UP+'.':faltam?'Questões que você ainda não respondeu, de várias matérias.':'Você já respondeu todas as liberadas. Refaça seus erros!')+'</p><button class="btn" data-a="hoje">'+(completo()?'Começar':'Liberar por + R$ '+PRECO_UP)+'</button></div>'+
+'<div class="grid2">'+(completo()?'<div class="stat"><b>'+st.f+'</b><span>questões feitas</span></div><div class="stat"><b>'+(st.f?st.p+'%':'—')+'</b><span>de acerto</span></div>':'')+'<div class="stat"><b>'+S.vistos.length+'/'+MAPAS.length+'</b><span>mapas estudados</span></div><div class="stat"><b>'+S.dias.length+'</b><span>'+(S.dias.length===1?'dia de estudo':'dias de estudo')+'</span></div></div>'+
+(completo()?'<p class="sec-t">Seus 3 bônus</p><div class="lista">'+BONUS.map((b,i)=>'<button data-a="bonus" data-i="'+i+'"><span style="font-size:22px">'+b.i+'</span><span><b>'+esc(b.t)+'</b><small>Bônus '+(i+1)+'</small></span></button>').join('')+'</div>':'')+'<p class="sec-t">Um mapa e 10 questões por dia</p><p class="mut">É o suficiente para passar por todo o conteúdo antes de 28/02 e ainda sobrar tempo para os simulados.</p>'+
+'</main>'};
+
+V.mapas=()=>topo('Mapas mentais','Um assunto por página')+'<main>'+Object.keys(MATERIAS).map(m=>{const ms=MAPAS.filter(x=>x[1]===m);return '<p class="sec-t" style="color:'+cor(m)+'">'+esc(MATERIAS[m].n)+' · '+MATERIAS[m].prova+' questões na prova</p><div class="lista">'+ms.map(x=>'<button data-a="mapa" data-id="'+x[0]+'"><span class="dot" style="background:'+cor(m)+'"></span><span><b>'+esc(x[2])+'</b><small>'+QUESTOES.filter(q=>q[2]===x[0]).length+' questões</small></span><span class="end">'+(S.vistos.includes(x[0])?'✓ lido':'')+'</span></button>').join('')+'</div>'}).join('')+'</main>';
+
+V.mapa=()=>{const x=MB[ctx.id];if(!S.vistos.includes(x[0])){S.vistos.push(x[0]);marcaDia();save()}const m=x[1],t=tint(m),c=cor(m);
+const bl=(n,txt,pg)=>'<div class="bl'+(pg?' pg':'')+'" style="background:'+t+'"><i style="color:'+c+'">'+n+'</i>'+esc(txt)+'</div>';
+const nq=QUESTOES.filter(q=>q[2]===x[0]).length;
+return topo(x[2],MATERIAS[m].n,true)+'<main><div class="mapa"><div class="mh" style="background:'+c+'"><small>'+esc(MATERIAS[m].n.toUpperCase())+'</small><b>'+esc(x[2])+'</b></div>'+bl('Conceito',x[3])+bl('Exemplo',x[4])+bl('Pegadinha da banca',x[5],1)+bl('Resumo para fixar',x[6])+'</div><button class="btn" data-a="treino" data-mapa="'+x[0]+'">'+(completo()?'Treinar '+nq+' questões deste assunto':'🔒 Treinar '+nq+' questões deste assunto')+'</button></main>'};
+
+V.questoes=()=>!completo()?paywall('Questões'):topo('Questões','Por matéria e assunto')+'<main>'+
+'<div class="lista">'+Object.keys(MATERIAS).map(m=>{const s=stats(m);return '<button data-a="treino" data-mat="'+m+'"><span class="dot" style="background:'+cor(m)+'"></span><span><b>'+esc(MATERIAS[m].n)+'</b><small>'+s.tot+' questões · '+s.f+' feitas</small></span><span class="end">'+(s.f?s.p+'%':'')+'</span></button>'}).join('')+'</div>'+
+'<p class="sec-t">Revisar</p><div class="lista"><button data-a="treino" data-erros="1"><span class="dot" style="background:var(--bad)"></span><span><b>Refazer meus erros</b><small>'+Object.values(S.resp).filter(r=>!r.ok).length+' questões</small></span></button><button data-a="treino" data-fav="1"><span class="dot" style="background:var(--y)"></span><span><b>Minhas favoritas</b><small>'+S.fav.length+' questões</small></span></button></div></main>';
+
+// ---- treino (uma questão por vez, com correção) ----
+function montaTreino(c){let qs;
+ if(c.hoje){const nf=QUESTOES.filter(q=>liberada(q)&&!S.resp[q[0]]);const er=QUESTOES.filter(q=>liberada(q)&&S.resp[q[0]]&&!S.resp[q[0]].ok);qs=shuffle(nf).slice(0,10);if(qs.length<10)qs=qs.concat(shuffle(er).slice(0,10-qs.length))}
+ else if(c.erros)qs=QUESTOES.filter(q=>S.resp[q[0]]&&!S.resp[q[0]].ok&&liberada(q));
+ else if(c.fav)qs=QUESTOES.filter(q=>S.fav.includes(q[0])&&liberada(q));
+ else if(c.mapa)qs=QUESTOES.filter(q=>q[2]===c.mapa);
+ else qs=QUESTOES.filter(q=>q[1]===c.mat);
+ const bloq=qs.filter(q=>!liberada(q)).length;qs=qs.filter(liberada);
+ return{lista:qs.map(q=>({id:q[0],ord:shuffle([0,1,2,3,4])})),i:0,ac:0,resp:null,bloq,titulo:c.hoje?'Questões de hoje':c.erros?'Refazer erros':c.fav?'Favoritas':c.mapa?MB[c.mapa][2]:MATERIAS[c.mat].n}}
+V.treino=()=>{if(!completo())return paywall('Questões');const T=ctx.T;
+ if(!T.lista.length)return topo(T.titulo,'Treino',true)+'<main>'+(T.bloq?upsell('Essas questões são do plano Completo'):'<div class="card"><h3>Nada por aqui ainda</h3><p class="mut">Responda algumas questões primeiro.</p></div>')+'</main>';
+ if(T.i>=T.lista.length){const p=Math.round(T.ac/T.lista.length*100);return topo(T.titulo,'Resultado',true)+'<main><div class="card" style="text-align:center"><p class="mut" style="font-weight:900">VOCÊ ACERTOU</p><div class="f" style="font-size:60px">'+T.ac+'/'+T.lista.length+'</div><p class="mut" style="margin-bottom:14px">'+(p>=70?'Mandou bem! Continue assim todos os dias.':p>=50?'Está no caminho. Refaça os erros e leia os mapas dos assuntos que errou.':'Normal no começo. Leia os mapas e refaça os erros: a nota sobe rápido.')+'</p><button class="btn" data-a="tab" data-t="questoes">Voltar às questões</button></div>'+(T.bloq?upsell(T.bloq+' questões deste assunto estão no Completo'):'')+'</main>'}
+ const it=T.lista[T.i],q=QB[it.id],r=T.resp,fav=S.fav.includes(q[0]);
+ return topo(T.titulo,MATERIAS[q[1]].n,true)+'<main class="q"><div class="tp"><span style="color:'+cor(q[1])+'">'+esc(MB[q[2]][2])+'</span><span>'+(T.i+1)+' de '+T.lista.length+'</span></div><div class="bar"><i style="width:'+(T.i/T.lista.length*100)+'%"></i></div><div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div class="en">'+esc(q[3])+'</div><button class="star" data-a="fav" data-id="'+q[0]+'" aria-label="Favoritar">'+(fav?'⭐':'☆')+'</button></div>'+
+ it.ord.map((k,j)=>{let cl='op';if(r!==null){if(k===q[5])cl+=' ok';else if(k===r)cl+=' no'}return '<button class="'+cl+'" data-a="resp" data-k="'+k+'"'+(r!==null?' disabled':'')+'><b>'+L[j]+')</b> '+esc(q[4][k])+'</button>'}).join('')+
+ (r!==null?'<div class="exp'+(r===q[5]?'':' no')+'"><b style="color:'+(r===q[5]?'var(--ok)':'var(--bad)')+'">'+(r===q[5]?'Acertou!':'Errou. A certa é a '+L[it.ord.indexOf(q[5])]+'.')+'</b> '+esc(q[6])+'</div><button class="lk" data-a="mapa" data-id="'+q[2]+'">📘 Revisar o mapa: '+esc(MB[q[2]][2])+'</button><button class="btn" data-a="prox">'+(T.i<T.lista.length-1?'Próxima questão →':'Ver resultado')+'</button>':'')+'</div></main>'};
+
+V.bonus=()=>{if(!completo())return paywall('Bônus');const b=BONUS[ctx.i];return topo(b.t,'Bônus '+(ctx.i+1),true)+'<main><div class="card bonus-t">'+b.h+'</div></main>'};
+// ---- simulado ----
+V.simulado=()=>{if(!completo())return paywall('Simulado');
+ const hist=S.sims.slice(-5).reverse();
+ return topo('Simulado','No formato da prova')+'<main><div class="card navy"><h3 style="font-size:22px">Simulado de 60 questões</h3><p style="color:#c9d2ee;font-size:14px;margin:6px 0 12px">Na mesma divisão da prova: 20 de Português, 15 de Matemática, 15 de Gerais, 5 de Informática e 5 de Administração Pública. Cronômetro de 5 horas e nota no final.</p><button class="btn" data-a="simIni">Começar simulado</button></div>'+
+ (hist.length?'<p class="sec-t">Seus últimos simulados</p><div class="lista">'+hist.map(h=>'<button disabled><span class="dot" style="background:'+(h.n>=30?'var(--ok)':'var(--bad)')+'"></span><span><b>'+h.n+' de '+h.t+' acertos</b><small>'+esc(h.d)+'</small></span><span class="end">'+(h.n>=30?'acima do mínimo':'abaixo de 30')+'</span></button>').join('')+'</div>':'')+
+ '<p class="mut" style="margin-top:12px">Na prova real, o mínimo para não ser eliminado é 30 pontos. Mas a vaga fica com quem pontua mais.</p></main>'};
+function montaSim(){let qs=[];Object.keys(MATERIAS).forEach(m=>{qs=qs.concat(shuffle(QUESTOES.filter(q=>q[1]===m)).slice(0,MATERIAS[m].prova))});return{lista:qs.map(q=>({id:q[0],ord:shuffle([0,1,2,3,4])})),i:0,marc:{},fim:Date.now()+5*3600e3,feito:false}}
+V.sim=()=>{const X=ctx.X;
+ if(X.feito){let ac=0;const por={};X.lista.forEach(it=>{const q=QB[it.id],ok=X.marc[it.id]===q[5];if(ok)ac++;por[q[1]]=por[q[1]]||[0,0];por[q[1]][1]++;if(ok)por[q[1]][0]++});
+  return topo('Resultado do simulado','Simulado',true)+'<main><div class="card" style="text-align:center"><p class="mut" style="font-weight:900">SUA NOTA</p><div class="f" style="font-size:60px;color:'+(ac>=30?'var(--ok)':'var(--bad)')+'">'+ac+'/'+X.lista.length+'</div><p class="mut">'+(ac>=30?'Acima do mínimo de 30 pontos. Agora é subir a nota!':'Abaixo do mínimo de 30. Foque nos mapas das matérias com menos acertos.')+'</p></div><div class="card">'+Object.keys(por).map(m=>'<div class="pb"><div><span>'+esc(MATERIAS[m].s)+'</span><span>'+por[m][0]+'/'+por[m][1]+'</span></div><s><i style="width:'+(por[m][0]/por[m][1]*100)+'%;background:'+cor(m)+'"></i></s></div>').join('')+'</div><button class="btn" data-a="treino" data-erros="1">Refazer meus erros</button></main>'}
+ const it=X.lista[X.i],q=QB[it.id],mk=X.marc[it.id],nr=Object.keys(X.marc).length;
+ return topo('Questão '+(X.i+1)+' de '+X.lista.length,MATERIAS[q[1]].n,true,'<span class="timer" id="tm"></span>')+'<main class="q"><div class="bar"><i style="width:'+(nr/X.lista.length*100)+'%"></i></div><div class="card"><div class="en">'+esc(q[3])+'</div>'+it.ord.map((k,j)=>'<button class="op'+(mk===k?' sel':'')+'" data-a="marca" data-k="'+k+'"><b>'+L[j]+')</b> '+esc(q[4][k])+'</button>').join('')+'</div><div class="grid2"><button class="btn sec" data-a="simNav" data-d="-1"'+(X.i?'':' disabled')+'>← Anterior</button><button class="btn sec" data-a="simNav" data-d="1"'+(X.i<X.lista.length-1?'':' disabled')+'>Próxima →</button></div><p class="mut" style="text-align:center;margin:12px 0">'+nr+' de '+X.lista.length+' respondidas</p><button class="btn" data-a="simFim">Entregar simulado</button></main>'};
+
+// ---- progresso ----
+V.progresso=()=>{if(!completo())return paywall('Meu progresso');
+ const st=stats();
+ return topo('Meu progresso','Acertos por matéria')+'<main><div class="grid2" style="margin-bottom:12px"><div class="stat"><b>'+st.f+'/'+st.tot+'</b><span>questões feitas</span></div><div class="stat"><b>'+(st.f?st.p+'%':'—')+'</b><span>de acerto geral</span></div><div class="stat"><b>'+S.dias.length+'</b><span>dias de estudo</span></div><div class="stat"><b>'+diasProva()+'</b><span>dias até a prova</span></div></div><div class="card"><h3 style="margin-bottom:12px">Acerto por matéria</h3>'+
+ Object.keys(MATERIAS).map(m=>{const s=stats(m);return '<div class="pb"><div><span>'+esc(MATERIAS[m].s)+'</span><span>'+(s.f?s.p+'% · '+s.f+' feitas':'não começou')+'</span></div><s><i style="width:'+s.p+'%;background:'+cor(m)+'"></i></s></div>'}).join('')+'</div>'+
+ '<div class="lista"><button data-a="treino" data-erros="1"><span class="dot" style="background:var(--bad)"></span><span><b>Refazer meus erros</b><small>'+Object.values(S.resp).filter(r=>!r.ok).length+' questões</small></span></button><button data-a="treino" data-fav="1"><span class="dot" style="background:var(--y)"></span><span><b>Minhas favoritas</b><small>'+S.fav.length+' questões</small></span></button></div>'+
+ '<button class="lk" data-a="sair">Sair deste aparelho</button></main>'};
+
+// ================= RENDER =================
+const TABS=[['inicio','🏠','Início'],['mapas','🧠','Mapas'],['questoes','✏️','Questões'],['simulado','⏱️','Simulado'],['progresso','📊','Progresso']];
+let tick;
+function render(){clearInterval(tick);
+ if(!S.plano){$('#root').innerHTML=V.login();return}
+ const base=['treino','mapa','sim','bonus'].includes(tela)?(pilha[0]?pilha[0][0]:'inicio'):tela;
+ $('#root').innerHTML='<div class="app">'+V[tela]()+'</div><nav class="tabs"><div class="in">'+TABS.map(t=>'<button class="'+(t[0]===base?'on':'')+'" data-a="tab" data-t="'+t[0]+'"><span>'+t[1]+'</span>'+t[2]+'</button>').join('')+'</div></nav>';
+ if(tela==='sim'&&!ctx.X.feito){const up=()=>{const r=Math.max(0,ctx.X.fim-Date.now()),e=$('#tm');if(e)e.textContent=Math.floor(r/3600e3)+':'+String(Math.floor(r%3600e3/6e4)).padStart(2,'0')+':'+String(Math.floor(r%6e4/1e3)).padStart(2,'0');if(!r)fimSim()};up();tick=setInterval(up,1000)}
+}
+function fimSim(){const X=ctx.X;X.feito=true;let ac=0;X.lista.forEach(it=>{const q=QB[it.id];const mk=X.marc[it.id];if(mk!==undefined){S.resp[q[0]]={ok:mk===q[5]}}if(mk===q[5])ac++});S.sims.push({d:new Date().toLocaleDateString('pt-BR'),n:ac,t:X.lista.length});marcaDia();save();render();scrollTo(0,0)}
+
+if(location.hash.slice(1)===HASH_LIBERAR){S.plano='completo';save();try{history.replaceState(null,'',location.pathname)}catch(e){location.hash=''}}
+document.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='fu'){const v=($('#codu').value||'').trim().toUpperCase().replace(/\s+/g,'');if(v===CODIGOS.completo){S.plano='completo';save();tab('inicio')}else $('#erru').textContent='Código não encontrado.';return}
+ const v=($('#cod').value||'').trim().toUpperCase().replace(/\s+/g,'');
+ if(v===CODIGOS.completo)S.plano='completo';else if(v===CODIGOS.basico)S.plano='basico';else{$('#err').textContent='Código não encontrado. Confira e tente de novo.';return}
+ save();tab('inicio')});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,d=b.dataset;
+ if(a==='tab')tab(d.t);
+ else if(a==='back')back();
+ else if(a==='mapa')go('mapa',{id:d.id});
+ else if(a==='bonus')go('bonus',{i:+d.i});
+ else if(a==='hoje')go(completo()?'treino':'questoes',{T:montaTreino({hoje:1})});
+ else if(a==='treino')go('treino',{T:montaTreino({mat:d.mat,mapa:d.mapa,erros:d.erros,fav:d.fav})});
+ else if(a==='resp'){const T=ctx.T,it=T.lista[T.i],q=QB[it.id],k=+d.k;if(T.resp!==null)return;T.resp=k;const ok=k===q[5];if(ok)T.ac++;S.resp[q[0]]={ok};marcaDia();save();render()}
+ else if(a==='prox'){ctx.T.i++;ctx.T.resp=null;render();scrollTo(0,0)}
+ else if(a==='fav'){const id=+d.id,i=S.fav.indexOf(id);if(i<0)S.fav.push(id);else S.fav.splice(i,1);save();render()}
+ else if(a==='simIni')go('sim',{X:montaSim()});
+ else if(a==='marca'){const X=ctx.X,it=X.lista[X.i];X.marc[it.id]=+d.k;if(X.i<X.lista.length-1)X.i++;render();scrollTo(0,0)}
+ else if(a==='simNav'){ctx.X.i+=+d.d;render();scrollTo(0,0)}
+ else if(a==='simFim'){const X=ctx.X,f=X.lista.length-Object.keys(X.marc).length;if(f&&!b.dataset.conf){b.dataset.conf=1;b.textContent='Faltam '+f+'. Toque de novo para entregar';return}fimSim()}
+ else if(a==='sair'){if(!b.dataset.conf){b.dataset.conf=1;b.textContent='Toque de novo para sair (seu progresso fica salvo)';return}delete S.plano;save();render()}
+});
+render();
+}
+</script>
+</body>
+</html>
