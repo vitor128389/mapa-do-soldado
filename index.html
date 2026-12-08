@@ -593,13 +593,10 @@ show();})();
 // ===== POP-UP DE SAÍDA =====
 (function(){var m=document.getElementById('exit'),shown=false;try{shown=sessionStorage.getItem('exit')}catch(e){}
 function open(){if(shown)return;shown=true;try{sessionStorage.setItem('exit',1)}catch(e){}m.classList.add('on');}
-document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<10)open();});
-var t0=Date.now();history.pushState&&setTimeout(function(){history.pushState({x:1},'');},1500);
-addEventListener('popstate',function(){if(Date.now()-t0>8000)open();});
 m.querySelectorAll('[data-close]').forEach(function(b){b.onclick=function(){m.classList.remove('on');};});
 m.onclick=function(e){if(e.target===m)m.classList.remove('on');};
 var h=document.getElementById('t-ex'),h0=h.textContent,no=document.getElementById('ex-no'),nb=document.getElementById('ex-basico');
-document.querySelectorAll('a[data-checkout="basico"]').forEach(function(a){if(a===nb)return;a.addEventListener('click',function(e){e.preventDefault();shown=true;try{sessionStorage.setItem('exit',1)}catch(x){}
+document.querySelectorAll('a[data-checkout="basico"]').forEach(function(a){if(a===nb)return;a.addEventListener('click',function(e){e.preventDefault();
 h.textContent='Espere! Por só R$ 4,90 a mais você leva o Completo';no.hidden=true;nb.hidden=false;m.classList.add('on');});});
 m.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){h.textContent=h0;no.hidden=false;nb.hidden=true;});});})();
 </script>
