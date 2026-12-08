@@ -48,13 +48,6 @@ section{padding:54px 0}
 .hero .mini b{color:var(--cg)}
 .hero a.lk{display:block;margin-top:10px;color:var(--navy);font-weight:800;text-decoration:underline}
 /* mockup */
-/* sticky */
-.sticky{position:fixed;left:0;right:0;top:0;background:var(--navy);color:#fff;z-index:40;transform:translateY(-110%);transition:transform .25s;box-shadow:0 4px 14px #0004}
-.sticky.on{transform:none}
-.sticky .wrap{display:flex;align-items:center;justify-content:space-between;padding:9px 18px;gap:10px}
-.sticky small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#c9d2ee}
-.sticky b{color:var(--yellow);font-size:14px}
-.sticky .btn{padding:10px 16px;font-size:13px}
 /* TESTE */
 .teste{background:var(--navy);color:#fff}
 .quiz{background:#fff;color:var(--ink);border-radius:var(--r);padding:20px 18px;box-shadow:0 14px 30px #0004}
@@ -218,7 +211,6 @@ details .in p{margin-bottom:8px}
 .bbi{display:flex;gap:8px;justify-content:center;margin:10px 0 8px}.bbi img{width:31%;max-width:110px;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
 .conversa{background:#fff;position:relative}
 .conversa .wrap.grade{max-width:1040px}
-.cv .palco{padding-top:56px}
 .conversa .grade{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center}
 .conversa h2{font-size:clamp(28px,4.6vw,42px);max-width:14ch;text-align:left}
 .conversa h2 em{font-style:normal;color:var(--cg)}
@@ -248,8 +240,6 @@ details .in p{margin-bottom:8px}
 <!-- ======= TOPO ======= -->
 <div class="topbar"><span>Prova em 28/02 · faltam <b class="dias">--</b> dias</span></div>
 
-<!-- ======= BARRA FIXA ======= -->
-<div class="sticky" id="sticky"><div class="wrap"><div><small>PREPARATÓRIO SOLDADO PM SP</small><b>Mapas + app + 3 bônus</b></div><a class="btn" href="#planos">Ver planos →</a></div></div>
 
 <!-- ======= HERO ======= -->
 <header class="hero">
@@ -534,8 +524,6 @@ document.querySelectorAll('[data-checkout]').forEach(function(a){var u=CHECKOUT[
 // ===== CONTAGEM ATÉ A PROVA (28/02/2027) =====
 (function(){var p=new Date('2027-02-28T13:00:00-03:00'),d=Math.max(0,Math.ceil((p-new Date())/864e5));document.querySelectorAll('.dias').forEach(function(e){e.textContent=d;});})();
 
-// ===== BARRA FIXA =====
-(function(){var s=document.getElementById('sticky'),h=document.querySelector('.hero');addEventListener('scroll',function(){s.classList.toggle('on',scrollY>h.offsetTop+h.offsetHeight-60);},{passive:true});})();
 
 // ===== TESTE GRÁTIS =====
 (function(){
