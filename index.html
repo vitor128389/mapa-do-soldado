@@ -193,7 +193,7 @@ details .in p{margin-bottom:8px}
 .ex ul{list-style:none;text-align:left;margin:12px 0;font-size:14px}
 .ex li{padding:4px 0}
 .ex li:before{content:"✓ ";color:var(--ok);font-weight:900}
-.ex .no{display:block;margin-top:12px;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer;background:none;border:0;width:100%}
+.ex .no[hidden]{display:none}.ex .no{display:block;margin-top:12px;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer;background:none;border:0;width:100%}
 .mt{margin-top:22px}
 .dentro{overflow:hidden}
 .mq{overflow:hidden;margin:14px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
@@ -512,7 +512,8 @@ details .in p{margin-bottom:8px}
     <p style="font-size:13px;color:var(--muted)">25% OFF · pagamento único</p>
     <ul><li>+100 mapas mentais ilustrados</li><li>+100 questões comentadas</li><li>Simulados de 60 questões</li><li>Painel de progresso e 3 bônus</li></ul>
     <a class="btn full" href="#" data-checkout="oferta">Quero o Completo por R$ 14,90</a>
-    <button class="no" data-close>Não, quero continuar sem desconto</button>
+    <button class="no" data-close id="ex-no">Não, quero continuar sem desconto</button>
+    <a class="no" id="ex-basico" href="#" data-checkout="basico" hidden>Não, quero só os mapas por R$ 10,00</a>
   </div>
 </div>
 
@@ -549,7 +550,11 @@ document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<
 var t0=Date.now();history.pushState&&setTimeout(function(){history.pushState({x:1},'');},1500);
 addEventListener('popstate',function(){if(Date.now()-t0>8000)open();});
 m.querySelectorAll('[data-close]').forEach(function(b){b.onclick=function(){m.classList.remove('on');};});
-m.onclick=function(e){if(e.target===m)m.classList.remove('on');};})();
+m.onclick=function(e){if(e.target===m)m.classList.remove('on');};
+var h=document.getElementById('t-ex'),h0=h.textContent,no=document.getElementById('ex-no'),nb=document.getElementById('ex-basico');
+document.querySelectorAll('a[data-checkout="basico"]').forEach(function(a){if(a===nb)return;a.addEventListener('click',function(e){e.preventDefault();shown=true;try{sessionStorage.setItem('exit',1)}catch(x){}
+h.textContent='Espere! Por só R$ 4,90 a mais você leva o Completo';no.hidden=true;nb.hidden=false;m.classList.add('on');});});
+m.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){h.textContent=h0;no.hidden=false;nb.hidden=true;});});})();
 </script>
 <script>
 (function(){var z=document.getElementById('zoom'),zi=z.querySelector('img');
