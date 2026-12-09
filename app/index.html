@@ -122,6 +122,7 @@ main>.btn,main>.card{max-width:1016px}
 .btn:hover{filter:brightness(1.05)}.lista button:hover,.op:hover{border-color:var(--navy)}
 }
 @media (min-width:1200px){.lista{grid-template-columns:repeat(4,1fr)}}
+.mnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 auto 12px;max-width:780px}.mnb{border:2px solid var(--line,#e3dccb);background:#fff;color:var(--navy,#14245a);font-weight:800;font-size:14px;border-radius:999px;padding:10px 16px;cursor:pointer;font-family:inherit}.mnb.nx{background:var(--y,#ffcf2e);border-color:var(--y,#ffcf2e)}.mnc{font-size:13px;font-weight:700;color:#7a7f99}
 </style>
 </head>
 <body>
@@ -190,9 +191,11 @@ V.mapas=()=>topo('Mapas mentais','Um assunto por página')+'<main>'+Object.keys(
 V.mapa=()=>{const x=MB[ctx.id];if(!S.vistos.includes(x[0])){S.vistos.push(x[0]);marcaDia();save()}const m=x[1],t=tint(m),c=cor(m);
 const bl=(n,txt,pg)=>'<div class="bl'+(pg?' pg':'')+'" style="background:'+t+'"><i style="color:'+c+'">'+n+'</i>'+esc(txt)+'</div>';
 const nq=QUESTOES.filter(q=>q[2]===x[0]).length;
+const ord=MAPAS.map(z=>z[0]).sort((a,b)=>((typeof MAPA_IMG!=='undefined'&&MAPA_IMG[a])||999)-((typeof MAPA_IMG!=='undefined'&&MAPA_IMG[b])||999)),pos=ord.indexOf(x[0]),prv=ord[pos-1],nxt=ord[pos+1];
+const nav='<div class="mnav">'+(prv?'<button class="mnb" data-a="mapanav" data-id="'+prv+'">‹ Anterior</button>':'<span></span>')+'<span class="mnc">'+(pos+1)+' / '+ord.length+'</span>'+(nxt?'<button class="mnb nx" data-a="mapanav" data-id="'+nxt+'">Próximo mapa ›</button>':'<span></span>')+'</div>';
 const ni=(typeof MAPA_IMG!=='undefined')&&MAPA_IMG[x[0]],src=ni?'/app/mapas/mapa-'+String(ni).padStart(2,'0')+'.webp':'';
 const txt='<div class="mapa"><div class="mh" style="background:'+c+'"><small>'+esc(MATERIAS[m].n.toUpperCase())+'</small><b>'+esc(x[2])+'</b></div>'+bl('Conceito',x[3])+bl('Exemplo',x[4])+bl('Pegadinha da banca',x[5],1)+bl('Resumo para fixar',x[6])+'</div>';
-return topo(x[2],MATERIAS[m].n,true)+'<main>'+(ni?'<a class="mimg" href="'+src+'" target="_blank" rel="noopener"><img src="'+src+'" alt="Mapa mental: '+esc(x[2])+'" width="1100" height="1556"></a><div class="mbts"><a class="lk" href="'+src+'" target="_blank" rel="noopener">🔍 Abrir em tela cheia</a><a class="lk" href="'+src+'" download="mapa-'+String(ni).padStart(2,'0')+'-'+esc(x[0])+'.webp">⬇️ Baixar</a></div><details class="mtx"><summary>Ver resumo em texto</summary>'+txt+'</details>':txt)+(nq?'<button class="btn" data-a="treino" data-mapa="'+x[0]+'">'+(completo()?'':'🔒 ')+'Treinar '+nq+(nq>1?' questões':' questão')+' deste assunto</button>':'')+'</main>'};
+return topo(x[2],MATERIAS[m].n,true)+'<main>'+nav+(ni?'<a class="mimg" href="'+src+'" target="_blank" rel="noopener"><img src="'+src+'" alt="Mapa mental: '+esc(x[2])+'" width="1100" height="1556"></a><div class="mbts"><a class="lk" href="'+src+'" target="_blank" rel="noopener">🔍 Abrir em tela cheia</a><a class="lk" href="'+src+'" download="mapa-'+String(ni).padStart(2,'0')+'-'+esc(x[0])+'.webp">⬇️ Baixar</a></div><details class="mtx"><summary>Ver resumo em texto</summary>'+txt+'</details>':txt)+(nq?'<button class="btn" data-a="treino" data-mapa="'+x[0]+'">'+(completo()?'':'🔒 ')+'Treinar '+nq+(nq>1?' questões':' questão')+' deste assunto</button>':'')+nav+'</main>'};
 
 V.questoes=()=>!completo()?paywall('Questões'):topo('Questões','Por matéria e assunto')+'<main>'+
 '<div class="lista">'+Object.keys(MATERIAS).map(m=>{const s=stats(m);return '<button data-a="treino" data-mat="'+m+'"><span class="dot" style="background:'+cor(m)+'"></span><span><b>'+esc(MATERIAS[m].n)+'</b><small>'+s.tot+' questões · '+s.f+' feitas</small></span><span class="end">'+(s.f?s.p+'%':'')+'</span></button>'}).join('')+'</div>'+
@@ -262,6 +265,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  if(a==='tab')tab(d.t);
  else if(a==='back')back();
  else if(a==='mapa')go('mapa',{id:d.id});
+ else if(a==='mapanav'){ctx={id:d.id};render();scrollTo(0,0)}
  else if(a==='bonus')go('bonus',{i:+d.i});
  else if(a==='hoje')go(completo()?'treino':'questoes',{T:montaTreino({hoje:1})});
  else if(a==='treino')go('treino',{T:montaTreino({mat:d.mat,mapa:d.mapa,erros:d.erros,fav:d.fav})});
