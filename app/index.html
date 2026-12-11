@@ -128,6 +128,7 @@ main>.btn,main>.card{max-width:1016px}
 <body>
 <div id="root"></div>
 <script src="/app/data.js"></script>
+<script src="/app/reta.js"></script>
 <script>
 {
 // ====================== CONFIGURAÇÃO ======================
@@ -142,6 +143,12 @@ const HASH_LIBERAR='liberar-completo-7KQ2';
 const PRECO_UP='14,90';
 const DATA_PROVA=new Date(2027,1,28,13,0,0);
 const AMOSTRA=[]; // Básico: só mapas, nenhuma questão
+// ---- Pacote Reta Final (upsell): 3 simulados inéditos ----
+const CODIGOS_RETA={RETA2027:3,RETA1SIM:1};
+const HASH_RETA='liberar-reta-final-R7K2';   // libera os 3 simulados
+const HASH_RETA1='liberar-reta-1-M4P8';      // downsell: libera 1 simulado
+const LINK_RETA='https://pay.wiapy.com/osO1eBwpB75';
+const PRECO_RETA='24,90';
 // ===========================================================
 
 const $=s=>document.querySelector(s);
@@ -154,7 +161,11 @@ const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth(
 const marcaDia=()=>{const h=hoje();if(!S.dias.includes(h)){S.dias.push(h);save()}};
 const diasProva=()=>Math.max(0,Math.ceil((DATA_PROVA-new Date())/864e5));
 const completo=()=>S.plano==='completo';
-const QB=Object.fromEntries(QUESTOES.map(q=>[q[0],q]));
+const RETA_Q=typeof RETA!=='undefined'?RETA:[];
+const QB=Object.fromEntries(QUESTOES.concat(RETA_Q).map(q=>[q[0],q]));
+const retaN=()=>S.reta||0;
+const retaSim=k=>RETA_Q.filter(q=>q[0]>=9001+(k-1)*100&&q[0]<9001+k*100);
+const retaLib=()=>{let r=[];for(let k=1;k<=retaN();k++)r=r.concat(retaSim(k));return r};
 const MB=Object.fromEntries(MAPAS.map(m=>[m[0],m]));
 const liberada=q=>completo()||AMOSTRA.includes(q[0]);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -183,7 +194,7 @@ return topo('A prancheta de hoje','Faltam '+diasProva()+' dias para a prova')+'<
 '<div class="hoje"><div class="card navy"><div style="display:flex;gap:14px;align-items:center;margin-bottom:12px">'+(typeof MAPA_IMG!=='undefined'&&MAPA_IMG[md[0]]?'<img src="/app/mapas/mini/mapa-'+String(MAPA_IMG[md[0]]).padStart(2,'0')+'.webp" alt="" width="64" height="91" style="width:64px;height:91px;border-radius:8px;border:2px solid var(--y);flex:none;object-fit:cover">':'')+'<div><small style="color:var(--y);font-weight:900;font-size:11px;letter-spacing:.1em">MAPA DO DIA</small><h3 style="font-size:22px;margin:4px 0">'+esc(md[2])+'</h3><p style="color:#c9d2ee;font-size:14px">'+esc(MATERIAS[md[1]].n)+' · leia em 3 minutos</p></div></div><button class="btn" data-a="mapa" data-id="'+md[0]+'">Abrir o mapa</button></div>'+
 (completo()?'':'')+'<div class="card"><h3>'+(completo()?'10 questões de hoje':'🔒 Questões e simulados')+'</h3><p class="mut" style="margin-bottom:12px">'+(!completo()?'Treine as questões de cada mapa e faça simulados no formato da prova. Libere por + R$ '+PRECO_UP+'.':faltam?'Questões que você ainda não respondeu, de várias matérias.':'Você já respondeu todas as liberadas. Refaça seus erros!')+'</p><button class="btn" data-a="hoje">'+(completo()?'Começar':'Liberar por + R$ '+PRECO_UP)+'</button></div></div>'+
 '<div class="grid2">'+(completo()?'<div class="stat"><b>'+st.f+'</b><span>questões feitas</span></div><div class="stat"><b>'+(st.f?st.p+'%':'—')+'</b><span>de acerto</span></div>':'')+'<div class="stat"><b>'+S.vistos.length+'/'+Math.max(100,MAPAS.length)+'</b><span>mapas estudados</span></div><div class="stat"><b>'+S.dias.length+'</b><span>'+(S.dias.length===1?'dia de estudo':'dias de estudo')+'</span></div></div>'+
-(completo()?'<p class="sec-t">Seus 3 bônus</p><div class="lista">'+BONUS.map((b,i)=>'<button data-a="bonus" data-i="'+i+'">'+(typeof BONUS_PDF!=='undefined'?'<img class="mth" loading="lazy" src="'+BONUS_PDF[i].capa+'" alt="" width="40" height="57" style="border:0;object-fit:contain">':'<span style="font-size:22px">'+b.i+'</span>')+'<span><b>'+esc(b.t)+'</b><small>Bônus '+(i+1)+'</small></span></button>').join('')+'</div>':'')+'<p class="sec-t">Um mapa e 10 questões por dia</p><p class="mut">É o suficiente para passar por todo o conteúdo antes de 28/02 e ainda sobrar tempo para os simulados.</p>'+
+(completo()&&RETA_Q.length&&retaN()<3?'<div class="card" style="border:2px solid var(--y)"><h3>🔥 Novo: Pacote Reta Final</h3><p class="mut" style="margin-bottom:12px">3 simulados inéditos com 180 questões nos assuntos que a Vunesp mais cobra.</p><button class="btn" data-a="tab" data-t="simulado">Ver o pacote</button></div>':'')+(completo()?'<p class="sec-t">Seus 3 bônus</p><div class="lista">'+BONUS.map((b,i)=>'<button data-a="bonus" data-i="'+i+'">'+(typeof BONUS_PDF!=='undefined'?'<img class="mth" loading="lazy" src="'+BONUS_PDF[i].capa+'" alt="" width="40" height="57" style="border:0;object-fit:contain">':'<span style="font-size:22px">'+b.i+'</span>')+'<span><b>'+esc(b.t)+'</b><small>Bônus '+(i+1)+'</small></span></button>').join('')+'</div>':'')+'<p class="sec-t">Um mapa e 10 questões por dia</p><p class="mut">É o suficiente para passar por todo o conteúdo antes de 28/02 e ainda sobrar tempo para os simulados.</p>'+
 '</main>'};
 
 V.mapas=()=>topo('Mapas mentais','Um assunto por página')+'<main>'+Object.keys(MATERIAS).map(m=>{const ms=MAPAS.filter(x=>x[1]===m);return '<p class="sec-t" style="color:'+cor(m)+'">'+esc(MATERIAS[m].n)+' · '+MATERIAS[m].prova+' questões na prova</p><div class="lista">'+ms.map(x=>'<button data-a="mapa" data-id="'+x[0]+'">'+(typeof MAPA_IMG!=='undefined'&&MAPA_IMG[x[0]]?'<img class="mth" loading="lazy" src="/app/mapas/mini/mapa-'+String(MAPA_IMG[x[0]]).padStart(2,'0')+'.webp" alt="" width="40" height="57" style="border-color:'+cor(m)+'">':'<span class="dot" style="background:'+cor(m)+'"></span>')+'<span><b>'+esc(x[2])+'</b><small>'+QUESTOES.filter(q=>q[2]===x[0]).length+' questões</small></span><span class="end">'+(S.vistos.includes(x[0])?'✓ lido':'')+'</span></button>').join('')+'</div>'}).join('')+'</main>';
@@ -204,7 +215,7 @@ V.questoes=()=>!completo()?paywall('Questões'):topo('Questões','Por matéria e
 // ---- treino (uma questão por vez, com correção) ----
 function montaTreino(c){let qs;
  if(c.hoje){const nf=QUESTOES.filter(q=>liberada(q)&&!S.resp[q[0]]);const er=QUESTOES.filter(q=>liberada(q)&&S.resp[q[0]]&&!S.resp[q[0]].ok);qs=shuffle(nf).slice(0,10);if(qs.length<10)qs=qs.concat(shuffle(er).slice(0,10-qs.length))}
- else if(c.erros)qs=QUESTOES.filter(q=>S.resp[q[0]]&&!S.resp[q[0]].ok&&liberada(q));
+ else if(c.erros)qs=QUESTOES.filter(q=>S.resp[q[0]]&&!S.resp[q[0]].ok&&liberada(q)).concat(retaLib().filter(q=>S.resp[q[0]]&&!S.resp[q[0]].ok));
  else if(c.fav)qs=QUESTOES.filter(q=>S.fav.includes(q[0])&&liberada(q));
  else if(c.mapa)qs=QUESTOES.filter(q=>q[2]===c.mapa);
  else qs=QUESTOES.filter(q=>q[1]===c.mat);
@@ -224,7 +235,12 @@ V.simulado=()=>{if(!completo())return paywall('Simulado');
  const hist=S.sims.slice(-5).reverse();
  return topo('Simulado','No formato da prova')+'<main><div class="card navy"><h3 style="font-size:22px">Simulado de 60 questões</h3><p style="color:#c9d2ee;font-size:14px;margin:6px 0 12px">Na mesma divisão da prova: 20 de Português, 15 de Matemática, 15 de Gerais, 5 de Informática e 5 de Administração Pública. Cronômetro de 5 horas e nota no final.</p><button class="btn" data-a="simIni">Começar simulado</button></div>'+
  (hist.length?'<p class="sec-t">Seus últimos simulados</p><div class="lista">'+hist.map(h=>'<button disabled><span class="dot" style="background:'+(h.n>=30?'var(--ok)':'var(--bad)')+'"></span><span><b>'+h.n+' de '+h.t+' acertos</b><small>'+esc(h.d)+'</small></span><span class="end">'+(h.n>=30?'acima do mínimo':'abaixo de 30')+'</span></button>').join('')+'</div>':'')+
- '<p class="mut" style="margin-top:12px">Na prova real, o mínimo para não ser eliminado é 30 pontos. Mas a vaga fica com quem pontua mais.</p></main>'};
+ retaBox()+'<p class="mut" style="margin-top:12px">Na prova real, o mínimo para não ser eliminado é 30 pontos. Mas a vaga fica com quem pontua mais.</p></main>'};
+function retaBox(){if(!RETA_Q.length)return '';const n=retaN();let h='<p class="sec-t">🔥 Pacote Reta Final</p>';
+ if(n)h+='<div class="lista">'+[1,2,3].filter(k=>k<=n).map(k=>'<button data-a="retaIni" data-k="'+k+'"><span class="dot" style="background:var(--y)"></span><span><b>Simulado Reta Final '+k+'</b><small>60 questões inéditas · formato da prova</small></span><span class="end">Começar →</span></button>').join('')+'</div>';
+ if(n<3)h+='<div class="card navy" style="text-align:center;border:3px solid var(--y)"><div style="display:inline-block;background:var(--y);color:var(--navy);font-weight:900;font-size:12px;letter-spacing:.5px;padding:5px 12px;border-radius:999px;margin-bottom:10px">'+(n?'LIBERE OS OUTROS 2 SIMULADOS':'OFERTA PARA ALUNOS DO COMPLETO')+'</div><h3 style="font-size:23px;margin:4px 0 8px;line-height:1.2">180 questões que você <span style="color:var(--y)">nunca viu</span>, nos assuntos que a Vunesp mais cobra</h3><p style="color:#c9d2ee;font-size:14.5px;margin-bottom:14px">Quem só refaz as mesmas questões decora a resposta, não aprende. Na prova, a questão é nova. Treine com provas inéditas antes de 28/02 e chegue sem surpresa.</p><div style="text-align:left;font-weight:700;font-size:14.5px;margin-bottom:16px;line-height:1.9">✅ 3 simulados completos de 60 questões<br>✅ Mesma divisão da prova: 20 de Português, 15 de Matemática, 15 de Gerais, 5 de Informática e 5 de Adm. Pública<br>✅ Cronômetro, nota e acerto por matéria<br>✅ Comentário explicando cada resposta</div><div class="f" style="font-size:16px;color:#c9d2ee">tudo por só</div><div class="f" style="font-size:52px;color:var(--y);line-height:1">R$ '+PRECO_RETA+'</div><p style="color:#c9d2ee;font-size:13px;margin:4px 0 14px">pagamento único · libera na hora no app</p><a class="btn" href="'+LINK_RETA+'" target="_blank" rel="noopener">QUERO OS 3 SIMULADOS AGORA</a></div><div class="card"><h3>Já comprou o Pacote Reta Final?</h3><p class="mut" style="margin-bottom:10px">Abra o link que chegou no seu e-mail ou digite o código.</p><form id="fr"><input id="codr" autocomplete="off" placeholder="CÓDIGO" aria-label="Código do Pacote Reta Final" style="width:100%;font:inherit;font-size:16px;padding:13px;border-radius:12px;border:2px solid var(--line);text-transform:uppercase;text-align:center;margin-bottom:10px"><div id="errr" style="color:var(--bad);font-weight:800;font-size:13.5px;min-height:20px"></div><button class="btn sec" type="submit">Liberar</button></form></div>';
+ return h}
+function montaSimReta(k){return{lista:retaSim(k).map(q=>({id:q[0],ord:shuffle([0,1,2,3,4])})),i:0,marc:{},fim:Date.now()+5*3600e3,feito:false}}
 function montaSim(){let qs=[];Object.keys(MATERIAS).forEach(m=>{qs=qs.concat(shuffle(QUESTOES.filter(q=>q[1]===m)).slice(0,MATERIAS[m].prova))});return{lista:qs.map(q=>({id:q[0],ord:shuffle([0,1,2,3,4])})),i:0,marc:{},fim:Date.now()+5*3600e3,feito:false}}
 V.sim=()=>{const X=ctx.X;
  if(X.feito){let ac=0;const por={};X.lista.forEach(it=>{const q=QB[it.id],ok=X.marc[it.id]===q[5];if(ok)ac++;por[q[1]]=por[q[1]]||[0,0];por[q[1]][1]++;if(ok)por[q[1]][0]++});
@@ -252,11 +268,15 @@ function render(){clearInterval(tick);
 function fimSim(){const X=ctx.X;X.feito=true;let ac=0;X.lista.forEach(it=>{const q=QB[it.id];const mk=X.marc[it.id];if(mk!==undefined){S.resp[q[0]]={ok:mk===q[5]}}if(mk===q[5])ac++});S.sims.push({d:new Date().toLocaleDateString('pt-BR'),n:ac,t:X.lista.length});marcaDia();save();render();scrollTo(0,0)}
 
 const HASH_BASICO='acesso-mapas-3HF9';
-{const h=location.hash.slice(1);if(h===HASH_LIBERAR||h===HASH_BASICO){if(h===HASH_LIBERAR)S.plano='completo';else if(S.plano!=='completo')S.plano='basico';save();}}
+function retaHash(){const h=location.hash.slice(1);if(h===HASH_RETA||h===HASH_RETA1){S.reta=Math.max(S.reta||0,h===HASH_RETA?3:1);S.plano='completo';save();return true}return false}
+addEventListener('hashchange',()=>{if(retaHash()){syncHash();render()}});
+{const h=location.hash.slice(1);retaHash();
+ if(h===HASH_LIBERAR||h===HASH_BASICO){if(h===HASH_LIBERAR)S.plano='completo';else if(S.plano!=='completo')S.plano='basico';save();}}
 // mantém a chave no endereço: assim "Adicionar à Tela de Início" (iPhone) e "Compartilhar" já abrem liberados
 function syncHash(){const h=S.plano==='completo'?HASH_LIBERAR:S.plano==='basico'?HASH_BASICO:'';if(h&&location.hash.slice(1)!==h){try{history.replaceState(null,'',location.pathname+'#'+h)}catch(e){}}}
 syncHash();setInterval(syncHash,1500);
 document.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='fr'){const v=($('#codr').value||'').trim().toUpperCase().replace(/\s+/g,'');if(CODIGOS_RETA[v]){S.reta=Math.max(S.reta||0,CODIGOS_RETA[v]);save();render()}else $('#errr').textContent='Código não encontrado.';return}
  if(e.target.id==='fu'){const v=($('#codu').value||'').trim().toUpperCase().replace(/\s+/g,'');if(v===CODIGOS.completo){S.plano='completo';save();tab('inicio')}else $('#erru').textContent='Código não encontrado.';return}
  const v=($('#cod').value||'').trim().toUpperCase().replace(/\s+/g,'');
  if(v===CODIGOS.completo)S.plano='completo';else if(v===CODIGOS.basico)S.plano='basico';else{$('#err').textContent='Código não encontrado. Confira e tente de novo.';return}
@@ -273,6 +293,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  else if(a==='prox'){ctx.T.i++;ctx.T.resp=null;render();scrollTo(0,0)}
  else if(a==='fav'){const id=+d.id,i=S.fav.indexOf(id);if(i<0)S.fav.push(id);else S.fav.splice(i,1);save();render()}
  else if(a==='simIni')go('sim',{X:montaSim()});
+ else if(a==='retaIni'){const k=+d.k;if(k<=retaN())go('sim',{X:montaSimReta(k)})}
  else if(a==='marca'){const X=ctx.X,it=X.lista[X.i];X.marc[it.id]=+d.k;if(X.i<X.lista.length-1)X.i++;render();scrollTo(0,0)}
  else if(a==='simNav'){ctx.X.i+=+d.d;render();scrollTo(0,0)}
  else if(a==='simFim'){const X=ctx.X,f=X.lista.length-Object.keys(X.marc).length;if(f&&!b.dataset.conf){b.dataset.conf=1;b.textContent='Faltam '+f+'. Toque de novo para entregar';return}fimSim()}
