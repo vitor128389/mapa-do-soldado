@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://wiapy.com/sell/1.0.0/sell.min.js"></script>
 <style>
 :root{--navy:#14245a;--y:#ffcf2e;--red:#e23b3b;--ok:#1f9d55;--bg:#f4f6fb}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -61,7 +62,17 @@ li:before{content:'✅';position:absolute;left:0;top:6px}
 <div class="card">
 <div class="price"><s>Pacote completo: R$ 24,90</s><b>R$ 14,90</b><small>pagamento único · libera na hora</small></div>
 <div class="btnbox">
-<div id="wiapy_upsell"><a href="https://pay.cakto.com.br/rh7jwvb_1459328" style="display:block;background:#1f9d55;color:#fff;font-weight:900;font-size:18px;border-radius:14px;padding:18px 16px;text-decoration:none">SIM! QUERO 1 SIMULADO INÉDITO</a><a href="/obrigado" style="color:#7a7f99;font-size:14px;text-decoration:underline">Não, obrigado. Vou para o meu acesso</a></div>
+<div id="wiapy_upsell"></div>
+<script>
+initWiapyUpsell({
+  linkUrl: "https://pay.wiapy.com/checkout/6b1b6ad05cbcc60905bb88f0",
+  linkText: "SIM! QUERO 1 SIMULADO INÉDITO",
+  styles: {backgroundColor: "#1f9d55", hoverBackgroundColor: "#178246", fontSize: "18px", borderRadius: "14px"},
+  refusalLinkUrl: "/obrigado",
+  refusalLinkText: "Não, obrigado. Vou para o meu acesso",
+  refusalLinkColor: "#7a7f99"
+});
+</script>
 </div>
 </div>
 <p class="foot">Material independente, sem vínculo com a PM-SP ou a Vunesp.</p>

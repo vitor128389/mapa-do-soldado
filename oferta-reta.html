@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://wiapy.com/sell/1.0.0/sell.min.js"></script>
 <style>
 :root{--navy:#14245a;--y:#ffcf2e;--red:#e23b3b;--ok:#1f9d55;--bg:#f4f6fb}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -86,7 +87,17 @@ li:before{content:'✅';position:absolute;left:0;top:6px}
 <div class="card">
 <div class="price"><s>No app: R$ 29,90</s><b>R$ 24,90</b><small>pagamento único · só nesta página · libera na hora</small></div>
 <div class="btnbox">
-<div id="wiapy_upsell"><a href="https://pay.cakto.com.br/66vp6qg_1459321" style="display:block;background:#1f9d55;color:#fff;font-weight:900;font-size:18px;border-radius:14px;padding:18px 16px;text-decoration:none">SIM! QUERO OS 3 SIMULADOS INÉDITOS</a><a href="/oferta-reta-1" style="color:#7a7f99;font-size:14px;text-decoration:underline">Não, prefiro arriscar sem treinar com questões novas</a></div>
+<div id="wiapy_upsell"></div>
+<script>
+initWiapyUpsell({
+  linkUrl: "https://pay.wiapy.com/checkout/6b1b6ad05cbcc60905bb88ca",
+  linkText: "SIM! QUERO OS 3 SIMULADOS INÉDITOS",
+  styles: {backgroundColor: "#1f9d55", hoverBackgroundColor: "#178246", fontSize: "18px", borderRadius: "14px"},
+  refusalLinkUrl: "/oferta-reta-1",
+  refusalLinkText: "Não, prefiro arriscar sem treinar com questões novas",
+  refusalLinkColor: "#7a7f99"
+});
+</script>
 </div>
 <p class="warn" style="margin-top:12px">Esta condição aparece só agora. Se você sair desta página, o Pacote Reta Final fica R$ 29,90 dentro do app.</p>
 </div>
