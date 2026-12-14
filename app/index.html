@@ -148,9 +148,9 @@ const PRECO_UP='14,90';
 const DATA_PROVA=new Date(2027,1,28,13,0,0);
 const AMOSTRA=[]; // Básico: só mapas, nenhuma questão
 // ---- Pacote Reta Final (upsell): 3 simulados inéditos ----
-const CODIGOS_RETA={RETA2027:3,RETA1SIM:1};
+const CODIGOS_RETA={RETA2027:3,RETA1SIM:3};
 const HASH_RETA='liberar-reta-final-R7K2';   // libera os 3 simulados
-const HASH_RETA1='liberar-reta-1-M4P8';      // downsell: libera 1 simulado
+const HASH_RETA1='liberar-reta-1-M4P8';      // downsell: agora também libera os 3 simulados
 const LINK_RETA='https://pay.cakto.com.br/3dmzcxo';
 const PRECO_RETA='29,90';
 // ===========================================================
@@ -272,7 +272,7 @@ function render(){clearInterval(tick);
 function fimSim(){const X=ctx.X;X.feito=true;let ac=0;X.lista.forEach(it=>{const q=QB[it.id];const mk=X.marc[it.id];if(mk!==undefined){S.resp[q[0]]={ok:mk===q[5]}}if(mk===q[5])ac++});S.sims.push({d:new Date().toLocaleDateString('pt-BR'),n:ac,t:X.lista.length});marcaDia();save();render();scrollTo(0,0)}
 
 const HASH_BASICO='acesso-mapas-3HF9';
-function retaHash(){const h=location.hash.slice(1);if(h===HASH_RETA||h===HASH_RETA1){S.reta=Math.max(S.reta||0,h===HASH_RETA?3:1);S.plano='completo';save();return true}return false}
+function retaHash(){const h=location.hash.slice(1);if(h===HASH_RETA||h===HASH_RETA1){S.reta=3;S.plano='completo';save();return true}return false}
 addEventListener('hashchange',()=>{if(retaHash()){syncHash();render()}});
 {const h=location.hash.slice(1);retaHash();
  if(h===HASH_LIBERAR||h===HASH_BASICO){if(h===HASH_LIBERAR)S.plano='completo';else if(S.plano!=='completo')S.plano='basico';save();}}
